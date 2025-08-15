@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import { JSXElementConstructor, Key, ReactElement, ReactNode, ReactPortal, useEffect } from "react";
-import { useAppContext } from "../context/AppContext";
+import { JSXElementConstructor, Key, ReactElement, ReactNode, ReactPortal, useEffect } from 'react';
+import { useStore } from '../store/useStore';
 
 export default function Finish() {
-  const { providersData, faqsData, setCompletedSteps, completedSteps } = useAppContext();
+  const { providersData, faqsData, setCompletedSteps, completedSteps } = useStore();
 
   useEffect(() => {
-    setCompletedSteps([...completedSteps, "finish"]);
+    setCompletedSteps([...completedSteps, 'finish']);
   }, []);
 
   return (
@@ -22,13 +22,11 @@ export default function Finish() {
             <li key={index}>
               <div className="font-medium">{provider.name}</div>
               <ul className="ml-4 list-disc">
-                {provider.documents.map((doc, docIndex) => {
-                    return (
-                        <li key={docIndex} className="text-sm text-gray-600">
-                            {doc.name}
-                        </li>
-                    );
-                })}
+                {provider.documents.map((doc, docIndex) => (
+                  <li key={docIndex} className="text-sm text-gray-600">
+                    {doc.name}
+                  </li>
+                ))}
               </ul>
             </li>
           ))}
@@ -40,7 +38,7 @@ export default function Finish() {
       <h2 className="text-2xl font-semibold mt-6 mb-4">FAQs</h2>
       {faqsData.length > 0 ? (
         <ul className="space-y-4">
-          {faqsData.map((faq, index) => (
+          {faqsData.map((faq: { question: string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null | undefined; answer: string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null | undefined; }, index: Key | null | undefined) => (
             <li key={index}>
               <p className="font-medium">Q: {faq.question}</p>
               <p className="text-gray-600">A: {faq.answer}</p>

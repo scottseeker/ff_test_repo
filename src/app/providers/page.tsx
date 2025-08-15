@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { useAppContext } from "../context/AppContext";
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useStore } from '../store/useStore';
 
 interface Provider {
   name: string;
@@ -11,37 +11,43 @@ interface Provider {
 
 export default function Providers() {
   const [providers, setProviders] = useState<Provider[]>([]);
-  const [currentProviderName, setCurrentProviderName] = useState("");
+  const [currentProviderName, setCurrentProviderName] = useState('');
   const [currentDocuments, setCurrentDocuments] = useState<File[]>([]);
   const router = useRouter();
-  const { setProvidersData, setCurrentStep, setCompletedSteps, completedSteps } = useAppContext();
+  const { setProvidersData, setCurrentStep, setCompletedSteps, completedSteps } = useStore();
 
   const addProvider = () => {
-    if (currentProviderName && currentDocuments.length > 0) {
-      setProviders([
-        ...providers,
-        { name: currentProviderName, documents: currentDocuments },
-      ]);
-      setCurrentProviderName("");
+    if (currentProviderName.trim() && currentDocuments.length > 0) {
+      const newProvider = { name: currentProviderName.trim(), documents: [...currentDocuments] };
+      setProviders((prev) => {
+        const updatedProviders = [...prev, newProvider];
+        console.log('Updated Providers:', updatedProviders); // Debugging
+        return updatedProviders;
+      });
+      setCurrentProviderName('');
       setCurrentDocuments([]);
+    } else {
+      alert('Please provide a provider name and at least one document.');
     }
   };
 
   const handleComplete = () => {
-    console.log(providers);
-    if (providers.length > 0) {
+    console.log('Providers on Complete:', providers); // Debugging
+    if (providers.length > 0 && providers.every((p) => p.documents.length > 0)) {
       setProvidersData(providers);
-      setCompletedSteps([...completedSteps, "providers"]);
-      setCurrentStep("faqs");
-      router.push("/faqs");
+      setCompletedSteps([...completedSteps, 'providers']);
+      setCurrentStep('faqs');
+      router.push('/faqs');
     } else {
-      alert("Please add at least one provider.");
+      alert('Please add at least one provider with at least one document.');
     }
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
-      setCurrentDocuments(Array.from(e.target.files));
+      const files = Array.from(e.target.files);
+      setCurrentDocuments(files);
+      console.log('Selected Files:', files); // Debugging
     }
   };
 
@@ -72,7 +78,7 @@ export default function Providers() {
       <ul className="mb-4">
         {providers.map((provider, index) => (
           <li key={index}>
-            {provider.name} - {provider.documents.length} documents
+            {provider.name} - {provider.documents.length} document(s)
           </li>
         ))}
       </ul>

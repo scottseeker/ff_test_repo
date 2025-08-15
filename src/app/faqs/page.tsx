@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { useAppContext } from "../context/AppContext";
-import Papa from "papaparse";
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useStore } from '../store/useStore';
+import Papa from 'papaparse';
 
 interface FAQ {
   question: string;
@@ -12,16 +12,16 @@ interface FAQ {
 
 export default function FAQs() {
   const [faqs, setFaqs] = useState<FAQ[]>([]);
-  const [currentQuestion, setCurrentQuestion] = useState("");
-  const [currentAnswer, setCurrentAnswer] = useState("");
+  const [currentQuestion, setCurrentQuestion] = useState('');
+  const [currentAnswer, setCurrentAnswer] = useState('');
   const router = useRouter();
-  const { setFaqsData, setCurrentStep, setCompletedSteps, completedSteps } = useAppContext();
+  const { setFaqsData, setCurrentStep, setCompletedSteps, completedSteps } = useStore();
 
   const addFAQ = () => {
     if (currentQuestion && currentAnswer) {
       setFaqs([...faqs, { question: currentQuestion, answer: currentAnswer }]);
-      setCurrentQuestion("");
-      setCurrentAnswer("");
+      setCurrentQuestion('');
+      setCurrentAnswer('');
     }
   };
 
@@ -41,9 +41,9 @@ export default function FAQs() {
 
   const handleComplete = () => {
     setFaqsData(faqs);
-    setCompletedSteps([...completedSteps, "faqs"]);
-    setCurrentStep("finish");
-    router.push("/finish");
+    setCompletedSteps([...completedSteps, 'faqs']);
+    setCurrentStep('finish');
+    router.push('/finish');
   };
 
   return (

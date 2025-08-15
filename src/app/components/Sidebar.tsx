@@ -1,27 +1,27 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { useAppContext } from "../context/AppContext";
+import Link from 'next/link';
+import { useStore } from '../store/useStore';
 
 const sections = [
-  { name: "Welcome", path: "/" },
-  { name: "Providers", path: "/providers" },
-  { name: "FAQs", path: "/faqs" },
-  { name: "Finish", path: "/finish" },
+  { name: 'Welcome', path: '/' },
+  { name: 'Providers', path: '/providers' },
+  { name: 'FAQs', path: '/faqs' },
+  { name: 'Finish', path: '/finish' },
 ];
 
 export default function Sidebar() {
-  const { currentStep, completedSteps } = useAppContext();
+  const { currentStep, completedSteps } = useStore();
 
   const getStepIndex = (step: string) => {
     switch (step) {
-      case "welcome":
+      case 'welcome':
         return 0;
-      case "providers":
+      case 'providers':
         return 1;
-      case "faqs":
+      case 'faqs':
         return 2;
-      case "finish":
+      case 'finish':
         return 3;
       default:
         return 0;
@@ -38,8 +38,8 @@ export default function Sidebar() {
               href={section.path}
               className={`block py-2 px-4 rounded ${
                 index > getStepIndex(currentStep)
-                  ? "text-gray-400 cursor-not-allowed"
-                  : "text-blue-500 hover:bg-gray-200"
+                  ? 'text-gray-400 cursor-not-allowed'
+                  : 'text-blue-500 hover:bg-gray-200'
               }`}
               onClick={(e) => {
                 if (index > getStepIndex(currentStep)) {
