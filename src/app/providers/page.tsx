@@ -14,7 +14,9 @@ export default function Providers() {
   const [currentProviderName, setCurrentProviderName] = useState('');
   const [currentDocuments, setCurrentDocuments] = useState<File[]>([]);
   const router = useRouter();
-  const { setProvidersData, setCurrentStep, setCompletedSteps, completedSteps } = useStore();
+  const { providersData, setProvidersData, setCurrentStep, setCompletedSteps, completedSteps } = useStore();
+
+  const isCompleted = completedSteps.includes('providers');
 
   const addProvider = () => {
     if (currentProviderName.trim() && currentDocuments.length > 0) {
@@ -50,6 +52,38 @@ export default function Providers() {
       console.log('Selected Files:', files); // Debugging
     }
   };
+
+  if (isCompleted) {
+    return (
+      <div className="max-w-2xl mx-auto">
+        <h1 className="text-3xl font-bold mb-4">Providers (Completed)</h1>
+        {providersData.length > 0 ? (
+          <ul className="space-y-4">
+            {providersData.map((provider, index) => (
+              <li key={index}>
+                <div className="font-medium">{provider.name}</div>
+                <ul className="ml-4 list-disc">
+                  {provider.documents.map((doc, docIndex) => (
+                    <li key={docIndex} className="text-sm text-gray-600">
+                      {doc.name}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-gray-500">No providers added.</p>
+        )}
+        <button
+          onClick={() => router.push('/faqs')}
+          className="mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+        >
+          Next
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-2xl mx-auto">
