@@ -11,7 +11,7 @@ const sections = [
 ];
 
 export default function Sidebar() {
-  const { currentStep } = useAppContext();
+  const { currentStep, completedSteps } = useAppContext();
 
   const getStepIndex = (step: string) => {
     switch (step) {
@@ -33,7 +33,7 @@ export default function Sidebar() {
       <h2 className="text-xl font-bold mb-4">Sections</h2>
       <ul>
         {sections.map((section, index) => (
-          <li key={section.name}>
+          <li key={section.name} className="flex items-center">
             <Link
               href={section.path}
               className={`block py-2 px-4 rounded ${
@@ -49,6 +49,9 @@ export default function Sidebar() {
             >
               {section.name}
             </Link>
+            {completedSteps.includes(section.name.toLowerCase()) && (
+              <span className="ml-2 text-green-500">✔</span>
+            )}
           </li>
         ))}
       </ul>

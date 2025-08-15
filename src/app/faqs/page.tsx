@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "../context/AppContext";
-import Papa from "papaparse"; // Install papaparse: npm install papaparse
+import Papa from "papaparse";
 
 interface FAQ {
   question: string;
@@ -15,7 +15,7 @@ export default function FAQs() {
   const [currentQuestion, setCurrentQuestion] = useState("");
   const [currentAnswer, setCurrentAnswer] = useState("");
   const router = useRouter();
-  const { setFaqsData, setCurrentStep } = useAppContext();
+  const { setFaqsData, setCurrentStep, setCompletedSteps, completedSteps } = useAppContext();
 
   const addFAQ = () => {
     if (currentQuestion && currentAnswer) {
@@ -29,7 +29,7 @@ export default function FAQs() {
     if (e.target.files && e.target.files[0]) {
       Papa.parse(e.target.files[0], {
         header: true,
-        complete: (results: { data: any[]; }) => {
+        complete: (results) => {
           const newFaqs = results.data
             .filter((row: any) => row.Question && row.Answer)
             .map((row: any) => ({ question: row.Question, answer: row.Answer }));
@@ -41,6 +41,7 @@ export default function FAQs() {
 
   const handleComplete = () => {
     setFaqsData(faqs);
+    setCompletedSteps([...completedSteps, "faqs"]);
     setCurrentStep("finish");
     router.push("/finish");
   };

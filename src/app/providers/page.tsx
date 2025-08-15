@@ -14,7 +14,7 @@ export default function Providers() {
   const [currentProviderName, setCurrentProviderName] = useState("");
   const [currentDocuments, setCurrentDocuments] = useState<File[]>([]);
   const router = useRouter();
-  const { setProvidersData, setCurrentStep } = useAppContext();
+  const { setProvidersData, setCurrentStep, setCompletedSteps, completedSteps } = useAppContext();
 
   const addProvider = () => {
     if (currentProviderName && currentDocuments.length > 0) {
@@ -28,8 +28,10 @@ export default function Providers() {
   };
 
   const handleComplete = () => {
+    console.log(providers);
     if (providers.length > 0) {
       setProvidersData(providers);
+      setCompletedSteps([...completedSteps, "providers"]);
       setCurrentStep("faqs");
       router.push("/faqs");
     } else {

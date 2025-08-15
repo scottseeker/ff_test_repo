@@ -19,6 +19,8 @@ interface AppContextType {
   setProvidersData: (data: Provider[]) => void;
   faqsData: FAQ[];
   setFaqsData: (data: FAQ[]) => void;
+  completedSteps: string[];
+  setCompletedSteps: (steps: string[]) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -27,6 +29,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [currentStep, setCurrentStep] = useState("welcome");
   const [providersData, setProvidersData] = useState<Provider[]>([]);
   const [faqsData, setFaqsData] = useState<FAQ[]>([]);
+  const [completedSteps, setCompletedSteps] = useState<string[]>([]);
 
   return (
     <AppContext.Provider
@@ -37,6 +40,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setProvidersData,
         faqsData,
         setFaqsData,
+        completedSteps,
+        setCompletedSteps,
       }}
     >
       {children}
