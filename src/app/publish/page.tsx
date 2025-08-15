@@ -3,17 +3,18 @@
 import { JSXElementConstructor, Key, ReactElement, ReactNode, ReactPortal, useEffect } from 'react';
 import { useStore } from '../store/useStore';
 
-export default function Finish() {
-  const { providersData, faqsData, setCompletedSteps, completedSteps } = useStore();
+export default function Publish() {
+  const { providersData, faqsData, setCompletedSteps, completedSteps, setCurrentStep } = useStore();
 
   useEffect(() => {
-    setCompletedSteps([...completedSteps, 'finish']);
+    setCompletedSteps([...completedSteps, 'publish']);
+    setCurrentStep('publish');
   }, []);
 
   return (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-3xl font-bold mb-4">Finish</h1>
-      <p className="mb-6">Congratulations! Your benefit database is built.</p>
+      <h1 className="text-3xl font-bold mb-4">Publish</h1>
+      <p className="mb-6">Review your benefit database before publishing.</p>
 
       <h2 className="text-2xl font-semibold mt-6 mb-4">Providers</h2>
       {providersData.length > 0 ? (
@@ -48,6 +49,12 @@ export default function Finish() {
       ) : (
         <p className="text-gray-500">No FAQs added.</p>
       )}
+      <button
+        onClick={() => alert('Database published successfully!')}
+        className="mt-4 bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
+      >
+        Publish
+      </button>
     </div>
   );
 }

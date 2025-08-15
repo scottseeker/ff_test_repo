@@ -7,7 +7,9 @@ const sections = [
   { name: 'Welcome', path: '/' },
   { name: 'Providers', path: '/providers' },
   { name: 'FAQs', path: '/faqs' },
-  { name: 'Finish', path: '/finish' },
+  { name: 'Review', path: '/review' },
+  { name: 'Simulate', path: '/simulate' },
+  { name: 'Publish', path: '/publish' },
 ];
 
 export default function Sidebar() {
@@ -21,8 +23,12 @@ export default function Sidebar() {
         return 1;
       case 'faqs':
         return 2;
-      case 'finish':
+      case 'review':
         return 3;
+      case 'simulate':
+        return 4;
+      case 'publish':
+        return 5;
       default:
         return 0;
     }

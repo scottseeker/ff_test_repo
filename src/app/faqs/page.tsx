@@ -1,6 +1,6 @@
 'use client';
 
-import { JSXElementConstructor, Key, ReactElement, ReactNode, ReactPortal, useState } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStore } from '../store/useStore';
 import Papa from 'papaparse';
@@ -44,8 +44,8 @@ export default function FAQs() {
   const handleComplete = () => {
     setFaqsData(faqs);
     setCompletedSteps([...completedSteps, 'faqs']);
-    setCurrentStep('finish');
-    router.push('/finish');
+    setCurrentStep('review');
+    router.push('/review');
   };
 
   if (isCompleted) {
@@ -54,7 +54,7 @@ export default function FAQs() {
         <h1 className="text-3xl font-bold mb-4">FAQs (Completed)</h1>
         {faqsData.length > 0 ? (
           <ul className="space-y-4">
-            {faqsData.map((faq: { question: string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null | undefined; answer: string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null | undefined; }, index: Key | null | undefined) => (
+            {faqsData.map((faq, index) => (
               <li key={index}>
                 <p className="font-medium">Q: {faq.question}</p>
                 <p className="text-gray-600">A: {faq.answer}</p>
@@ -65,7 +65,7 @@ export default function FAQs() {
           <p className="text-gray-500">No FAQs added.</p>
         )}
         <button
-          onClick={() => router.push('/finish')}
+          onClick={() => router.push('/review')}
           className="mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
         >
           Next

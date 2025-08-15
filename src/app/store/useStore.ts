@@ -21,13 +21,13 @@ interface AppState {
   setCompletedSteps: (steps: string[]) => void;
 }
 
-export const useStore = create<AppState>((set: (arg0: { currentStep?: any; providersData?: any; faqsData?: any; completedSteps?: any; }) => any) => ({
+export const useStore = create<AppState>((set) => ({
   currentStep: 'welcome',
-  setCurrentStep: (step: any) => set({ currentStep: step }),
+  setCurrentStep: (step) => set({ currentStep: step }),
   providersData: [],
-  setProvidersData: (data: any) => set({ providersData: data }),
+  setProvidersData: (data) => set({ providersData: data }),
   faqsData: [],
-  setFaqsData: (data: any) => set({ faqsData: data }),
+  setFaqsData: (data) => set({ faqsData: data }),
   completedSteps: [],
-  setCompletedSteps: (steps: any) => set({ completedSteps: steps }),
+  setCompletedSteps: (steps) => set({ completedSteps: steps }),
 }));
