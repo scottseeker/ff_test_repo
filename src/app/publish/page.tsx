@@ -1,7 +1,8 @@
 'use client';
 
-import { JSXElementConstructor, Key, ReactElement, ReactNode, ReactPortal, useEffect } from 'react';
+import { useEffect } from 'react';
 import { useStore } from '../store/useStore';
+import Card from '../components/Card';
 
 export default function Publish() {
   const { providersData, faqsData, setCompletedSteps, completedSteps, setCurrentStep } = useStore();
@@ -18,36 +19,34 @@ export default function Publish() {
 
       <h2 className="text-2xl font-semibold mt-6 mb-4">Providers</h2>
       {providersData.length > 0 ? (
-        <ul className="space-y-4">
-          {providersData.map((provider: { name: string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null | undefined; documents: any[]; }, index: Key | null | undefined) => (
-            <li key={index}>
-              <div className="font-medium">{provider.name}</div>
-              <ul className="ml-4 list-disc">
-                {provider.documents.map((doc, docIndex) => (
-                  <li key={docIndex} className="text-sm text-gray-600">
-                    {doc.name}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
+        providersData.map((provider, index) => (
+          <Card key={index} title={provider.name}>
+            <ul className="ml-4 list-disc">
+              {provider.documents.map((doc, docIndex) => (
+                <li key={docIndex} className="text-sm">
+                  {doc.name}
+                </li>
+              ))}
+            </ul>
+          </Card>
+        ))
       ) : (
-        <p className="text-gray-500">No providers added.</p>
+        <Card>
+          <p>No providers added.</p>
+        </Card>
       )}
 
       <h2 className="text-2xl font-semibold mt-6 mb-4">FAQs</h2>
       {faqsData.length > 0 ? (
-        <ul className="space-y-4">
-          {faqsData.map((faq: { question: string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null | undefined; answer: string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null | undefined; }, index: Key | null | undefined) => (
-            <li key={index}>
-              <p className="font-medium">Q: {faq.question}</p>
-              <p className="text-gray-600">A: {faq.answer}</p>
-            </li>
-          ))}
-        </ul>
+        faqsData.map((faq, index) => (
+          <Card key={index} title={`Q: ${faq.question}`}>
+            <p>A: {faq.answer}</p>
+          </Card>
+        ))
       ) : (
-        <p className="text-gray-500">No FAQs added.</p>
+        <Card>
+          <p>No FAQs added.</p>
+        </Card>
       )}
       <button
         onClick={() => alert('Database published successfully!')}

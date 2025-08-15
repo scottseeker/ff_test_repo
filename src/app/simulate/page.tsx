@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStore } from '../store/useStore';
+import Card from '../components/Card';
 
 export default function Simulate() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -26,10 +27,9 @@ export default function Simulate() {
         className="border p-2 w-full mb-4"
       />
       {searchTerm.trim() && (
-        <div className="border rounded-lg p-4 bg-white shadow-md">
-          <h3 className="text-lg font-medium">Search Result</h3>
-          <p className="text-gray-600">Found: "{searchTerm}" in benefit database</p>
-        </div>
+        <Card title="Search Result">
+          <p>Found: "{searchTerm}" in benefit database</p>
+        </Card>
       )}
       <button
         onClick={() => {
