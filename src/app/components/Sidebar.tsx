@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useStore } from '../store/useStore';
 
 const sections = [
-  { name: 'Welcome', path: '/' },
+  { name: 'Overview', path: '/' },
   { name: 'Providers', path: '/providers' },
   { name: 'FAQs', path: '/faqs' },
   { name: 'Review', path: '/review' },
@@ -17,7 +17,7 @@ export default function Sidebar() {
 
   const getStepIndex = (step: string) => {
     switch (step) {
-      case 'welcome':
+      case 'overview':
         return 0;
       case 'providers':
         return 1;
