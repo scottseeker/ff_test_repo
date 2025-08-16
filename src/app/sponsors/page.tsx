@@ -148,7 +148,7 @@ export default function Sponsors() {
           className="bg-blue-500 text-white text-xl px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50 mr-2"
           disabled={isNavigating}
         >
-          →
+          Review Sponsors
         </button>
         {(currentSponsorName || currentDocuments.length > 0 || editingIndex !== -1) && (
           <button
@@ -172,28 +172,28 @@ export default function Sponsors() {
       <h1 className="text-3xl font-bold mb-4">Sponsor Review</h1>
       {sponsorsData.length > 0 ? (
         sponsorsData.map((sponsor, index) => (
-          <Card key={index} title={sponsor.name}>
-            <ul className="ml-4 list-disc">
+          <Card key={index} title="Plan Sponsor Name">
+            <p className="text-gray-600 mb-2">{sponsor.name}</p>
+            <p className="text-sm font-medium text-gray-700 mb-1">Attached Documents:</p>
+            <ul className="ml-4 list-disc text-sm text-gray-600">
               {sponsor.documents.map((doc, docIndex) => (
-                <li key={docIndex} className="text-sm">
-                  {doc.name}
-                </li>
+                <li key={docIndex}>{doc.name}</li>
               ))}
             </ul>
             <div className="flex justify-end mt-2">
               <button
                 onClick={() => handleEdit(index)}
-                className="bg-yellow-500 text-white px-2 py-1 rounded mr-2 hover:bg-yellow-600 disabled:opacity-50"
+                className="text-yellow-500 px-2 py-1 rounded mr-2 hover:bg-yellow-600 hover:text-white disabled:opacity-50"
                 disabled={isNavigating}
               >
-                Edit
+                ✏️
               </button>
               <button
                 onClick={() => handleDelete(index)}
-                className="bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600 disabled:opacity-50"
+                className="text-red-500 px-2 py-1 rounded hover:bg-red-600 hover:text-white disabled:opacity-50"
                 disabled={isNavigating}
               >
-                Delete
+                🗑️
               </button>
             </div>
           </Card>
@@ -214,7 +214,7 @@ export default function Sponsors() {
           className="bg-blue-500 text-white text-xl px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50"
           disabled={isNavigating}
         >
-          →
+          Continue to FAQs
         </button>
       </div>
     </div>
