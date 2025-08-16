@@ -101,29 +101,58 @@ export default function Sponsors() {
     <div className="max-w-2xl mx-auto">
       <h1 className="text-3xl font-bold mb-4">{isEditMode ? 'Sponsors (Editing)' : 'Sponsors'}</h1>
       <div className="mb-4">
+        <label htmlFor="sponsorName" className="block text-sm font-medium text-gray-700 mb-1">
+          Plan Sponsor&apos;s Name
+        </label>
         <input
+          id="sponsorName"
           type="text"
           value={currentSponsorName}
           onChange={(e) => setCurrentSponsorName(e.target.value)}
-          placeholder="Sponsor Name"
-          className="border p-2 mr-2"
+          placeholder="Enter sponsor name"
+          className="border p-2 w-full rounded"
           disabled={isNavigating}
         />
-        <input
-          type="file"
-          multiple
-          onChange={handleFileChange}
-          className="border p-2 mr-2"
-          disabled={isNavigating}
-        />
-        <button
-          onClick={addOrUpdateSponsor}
-          className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 disabled:opacity-50"
-          disabled={isNavigating}
-        >
-          {editingIndex !== -1 ? 'Update Sponsor' : 'Add Sponsor'}
-        </button>
       </div>
+      <div className="mb-4">
+        <label htmlFor="sponsorDocuments" className="block text-sm font-medium text-gray-700 mb-1">
+          Plan Sponsor Documents
+        </label>
+        <div className="relative">
+          <input
+            id="sponsorDocuments"
+            type="file"
+            multiple
+            onChange={handleFileChange}
+            className="opacity-0 absolute inset-0 w-full h-full cursor-pointer"
+            disabled={isNavigating}
+          />
+          <div
+            className={`flex items-center justify-center h-32 bg-blue-100 border-2 border-dashed border-blue-300 rounded-lg text-blue-600 text-lg ${
+              isNavigating ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-200'
+            }`}
+          >
+            Click to Select or Drag & Drop Files
+          </div>
+        </div>
+        {currentDocuments.length > 0 && (
+          <div className="mt-2">
+            <p className="text-sm font-medium text-gray-700">Selected Files:</p>
+            <ul className="ml-4 list-disc text-sm text-gray-600">
+              {currentDocuments.map((doc, docIndex) => (
+                <li key={docIndex}>{doc.name}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+      <button
+        onClick={addOrUpdateSponsor}
+        className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 disabled:opacity-50 mb-4"
+        disabled={isNavigating}
+      >
+        {editingIndex !== -1 ? 'Update Sponsor' : 'Add Sponsor'}
+      </button>
       {editingIndex !== -1 && (
         <div className="mb-4">
           <p>Current documents (will be kept if no new upload):</p>
