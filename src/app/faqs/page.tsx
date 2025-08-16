@@ -82,9 +82,9 @@ export default function FAQs() {
   const handleComplete = () => {
     setFaqsData(localFaqs);
     setCompletedSteps([...completedSteps, 'faqs']);
-    setCurrentStep('review');
+    setCurrentStep('verify');
     setIsNavigating(true);
-    router.push('/review');
+    router.push('/review/verify');
   };
 
   const renderForm = (isEditMode: boolean = false) => (
@@ -193,7 +193,7 @@ export default function FAQs() {
       <button
         onClick={() => {
           setIsNavigating(true);
-          router.push('/review');
+          router.push('/review/verify');
         }}
         className="mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50"
         disabled={isNavigating}

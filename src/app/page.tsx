@@ -11,7 +11,8 @@ export default function Overview() {
   const steps = [
     { name: 'Providers', key: 'providers' },
     { name: 'FAQs', key: 'faqs' },
-    { name: 'Review', key: 'review' },
+    { name: 'Verify', key: 'verify' },
+    { name: 'Refine', key: 'refine' },
     { name: 'Simulate', key: 'simulate' },
     { name: 'Publish', key: 'publish' },
   ];

@@ -22,7 +22,7 @@ interface AppState {
 }
 
 export const useStore = create<AppState>((set) => ({
-  currentStep: 'welcome',
+  currentStep: 'overview',
   setCurrentStep: (step) => set({ currentStep: step }),
   providersData: [],
   setProvidersData: (data) => set({ providersData: data }),
