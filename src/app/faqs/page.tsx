@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStore } from '../store/useStore';
 import Papa from 'papaparse';
+import Card from '../components/Card';
 
 interface FAQ {
   question: string;
@@ -15,80 +16,50 @@ export default function FAQs() {
   const { faqsData, setFaqsData, setCurrentStep, setCompletedSteps, completedSteps } = useStore();
 
   const isCompleted = completedSteps.includes('faqs');
-  const [isEditing, setIsEditing] = useState(false);
-  const [localFaqs, setLocalFaqs] = useState<FAQ[]>([]);
+
+  const [viewMode, setViewMode] = useState<'form' | 'review'>((isCompleted || faqsData.length > 0) ? 'review' : 'form');
   const [currentQuestion, setCurrentQuestion] = useState('');
   const [currentAnswer, setCurrentAnswer] = useState('');
   const [editingIndex, setEditingIndex] = useState(-1);
-  const [isProcessing, setIsProcessing] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const isMounted = useRef(true);
+  const [isNavigating, setIsNavigating] = useState(false);
 
   useEffect(() => {
-    if (isCompleted && isEditing) {
-      setLocalFaqs([...faqsData]);
-    }
-    return () => {
-      isMounted.current = false;
-    };
-  }, [isCompleted, isEditing, faqsData]);
+    setViewMode((isCompleted || faqsData.length > 0) ? 'review' : 'form');
+  }, []); // Empty dependency array to run only on mount
 
-  useEffect(() => {
-    let timer: NodeJS.Timeout | null = null;
-    if (isProcessing) {
-      console.log('FAQs: Starting progress bar');
-      timer = setInterval(() => {
-        setProgress((prev) => {
-          const newProgress = prev + 10;
-          console.log(`FAQs: Progress updated to ${newProgress}%`);
-          if (newProgress >= 100) {
-            clearInterval(timer!);          
-              console.log('FAQs: Progress complete, navigating to /test');
-              router.push('/test');           
-            return 100;
-          }
-          return newProgress;
-        });
-      }, 1000);
-    }
-    return () => {
-      if (timer) {
-        console.log('FAQs: Cleaning up progress bar timer');
-        clearInterval(timer);
-      }
-      isMounted.current = false;
-    };
-  }, [isProcessing, setCurrentStep]);
-
-  const addOrUpdateFAQ = () => {
-    if (currentQuestion.trim() && currentAnswer.trim()) {
+  const addOrUpdateFAQ = (switchToReview = false) => {
+    const isValid = currentQuestion.trim() && currentAnswer.trim();
+    if (isValid) {
       const newFAQ = { question: currentQuestion.trim(), answer: currentAnswer.trim() };
-      let updatedFaqs;
+      let updatedFaqs = [...faqsData];
       if (editingIndex !== -1) {
-        updatedFaqs = [...localFaqs];
         updatedFaqs[editingIndex] = newFAQ;
         setEditingIndex(-1);
       } else {
-        updatedFaqs = [...localFaqs, newFAQ];
+        updatedFaqs.push(newFAQ);
       }
-      setLocalFaqs(updatedFaqs);
+      setFaqsData(updatedFaqs);
       setCurrentQuestion('');
       setCurrentAnswer('');
-    } else {
+    }
+    if (switchToReview) {
+      setViewMode('review');
+    } else if (!isValid && !switchToReview) {
       alert('Please provide both question and answer.');
     }
   };
 
   const handleEdit = (index: number) => {
-    const faq = localFaqs[index];
+    const faq = faqsData[index];
     setCurrentQuestion(faq.question);
     setCurrentAnswer(faq.answer);
     setEditingIndex(index);
+    setViewMode('form');
   };
 
   const handleDelete = (index: number) => {
-    const updated = localFaqs.filter((_, i) => i !== index);
-    setLocalFaqs(updated);
+    const updated = faqsData.filter((_, i) => i !== index);
+    setFaqsData(updated);
   };
 
   const handleCSVUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -99,169 +70,159 @@ export default function FAQs() {
           const newFaqs = results.data
             .filter((row: any) => row.Question && row.Answer)
             .map((row: any) => ({ question: row.Question, answer: row.Answer }));
-          setLocalFaqs([...localFaqs, ...newFaqs]);
+          setFaqsData([...faqsData, ...newFaqs]);
+          setViewMode('review');
         },
       });
     }
   };
 
-  const handleSave = () => {
-    setFaqsData(localFaqs);
-    setIsEditing(false);
-    setIsProcessing(true);
-  };
-
   const handleComplete = () => {
-    console.log('handling complete');
-    setFaqsData(localFaqs);
     setCompletedSteps([...completedSteps, 'faqs']);
-    setIsProcessing(true);
+    setCurrentStep('test');
+    setIsNavigating(true);
+    router.push('/test');
   };
 
-  const renderForm = (isEditMode: boolean = false) => (
+  const renderForm = () => (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-3xl font-bold mb-4">{isEditMode ? 'FAQs (Editing)' : 'FAQs'}</h1>
+      <h1 className="text-3xl font-bold mb-4">{editingIndex !== -1 ? 'Edit FAQ' : 'Add FAQ'}</h1>
       <div className="mb-4">
+        <label htmlFor="faqQuestion" className="block text-sm font-medium text-gray-700 mb-1">
+          Question
+        </label>
         <input
+          id="faqQuestion"
           type="text"
           value={currentQuestion}
           onChange={(e) => setCurrentQuestion(e.target.value)}
-          placeholder="Question"
-          className="border p-2 mr-2 w-full mb-2"
-          disabled={isProcessing}
+          placeholder="Enter question"
+          className="border p-2 w-full rounded mb-2"
+          disabled={isNavigating}
         />
+        <label htmlFor="faqAnswer" className="block text-sm font-medium text-gray-700 mb-1">
+          Answer
+        </label>
         <textarea
+          id="faqAnswer"
           value={currentAnswer}
           onChange={(e) => setCurrentAnswer(e.target.value)}
-          placeholder="Answer"
-          className="border p-2 mr-2 w-full"
-          disabled={isProcessing}
+          placeholder="Enter answer"
+          className="border p-2 w-full rounded"
+          disabled={isNavigating}
         />
-        <button
-          onClick={addOrUpdateFAQ}
-          className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 mt-2 disabled:opacity-50"
-          disabled={isProcessing}
-        >
-          {editingIndex !== -1 ? 'Update FAQ' : 'Add FAQ'}
-        </button>
       </div>
-      <input
-        type="file"
-        accept=".csv"
-        onChange={handleCSVUpload}
-        className="mb-4"
-        disabled={isProcessing}
-      />
-      <ul className="mb-4 space-y-4">
-        {localFaqs.map((faq, index) => (
-          <li key={index}>
-            <div className="flex justify-between items-start">
-              <div>
-                <strong>Q:</strong> {faq.question} <br />
-                <strong>A:</strong> {faq.answer}
-              </div>
-              <div>
-                <button
-                  onClick={() => handleEdit(index)}
-                  className="bg-yellow-500 text-white px-2 py-1 rounded mr-2 hover:bg-yellow-600 disabled:opacity-50"
-                  disabled={isProcessing}
-                >
-                  Edit
-                </button>
-                <button
-                  onClick={() => handleDelete(index)}
-                  className="bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600 disabled:opacity-50"
-                  disabled={isProcessing}
-                >
-                  Delete
-                </button>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
-      {isProcessing ? (
-        <div className="mt-4">
-          <p className="mb-2">Processing...</p>
-          <div className="w-full bg-gray-200 rounded-full h-4">
-            <div
-              className="bg-blue-500 h-4 rounded-full transition-all duration-1000 ease-linear"
-              style={{ width: `${progress}%` }}
-            ></div>
-          </div>
-        </div>
-      ) : (
-        <div className="flex justify-center mt-4">
+      <div className="mb-4">
+        <label htmlFor="faqCSV" className="block text-sm font-medium text-gray-700 mb-1">
+          Upload FAQs (CSV)
+        </label>
+        <input
+          id="faqCSV"
+          type="file"
+          accept=".csv"
+          onChange={handleCSVUpload}
+          className="border p-2 w-full rounded"
+          disabled={isNavigating}
+        />
+      </div>
+      <div className="flex justify-center mt-4">
+        <button
+          onClick={() => addOrUpdateFAQ(false)}
+          className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 disabled:opacity-50 mr-2"
+          disabled={isNavigating}
+        >
+          Add Another FAQ
+        </button>
+        <button
+          onClick={() => addOrUpdateFAQ(true)}
+          className="bg-blue-500 text-white text-xl px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50 mr-2"
+          disabled={isNavigating}
+        >
+          →
+        </button>
+        {(currentQuestion || currentAnswer || editingIndex !== -1) && (
           <button
-            onClick={isEditMode ? handleSave : handleComplete}
-            className="bg-blue-500 text-white text-xl px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50"
-            disabled={isProcessing}
+            onClick={() => {
+              setCurrentQuestion('');
+              setCurrentAnswer('');
+              setEditingIndex(-1);
+            }}
+            className="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 disabled:opacity-50"
+            disabled={isNavigating}
           >
-            →
+            Cancel
           </button>
-          {isEditMode && (
-            <button
-              onClick={() => setIsEditing(false)}
-              className="ml-2 bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 disabled:opacity-50"
-              disabled={isProcessing}
-            >
-              Cancel
-            </button>
-          )}
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 
-  const renderView = () => (
+  const renderReview = () => (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-3xl font-bold mb-4">FAQs (Completed)</h1>
+      <h1 className="text-3xl font-bold mb-4">Review FAQs</h1>
       {faqsData.length > 0 ? (
-        <ul className="space-y-4">
-          {faqsData.map((faq, index) => (
-            <li key={index}>
-              <p className="font-medium">Q: {faq.question}</p>
-              <p className="text-gray-600">A: {faq.answer}</p>
-            </li>
-          ))}
-        </ul>
+        faqsData.map((faq, index) => (
+          <Card key={index} title={`Q: ${faq.question}`}>
+            <p>A: {faq.answer}</p>
+            <div className="flex justify-end mt-2">
+              <button
+                onClick={() => handleEdit(index)}
+                className="bg-yellow-500 text-white px-2 py-1 rounded mr-2 hover:bg-yellow-600 disabled:opacity-50"
+                disabled={isNavigating}
+              >
+                Edit
+              </button>
+              <button
+                onClick={() => handleDelete(index)}
+                className="bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600 disabled:opacity-50"
+                disabled={isNavigating}
+              >
+                Delete
+              </button>
+            </div>
+          </Card>
+        ))
       ) : (
         <p className="text-gray-500">No FAQs added.</p>
       )}
-      {isProcessing ? (
-        <div className="mt-4">
-          <p className="mb-2">Processing...</p>
-          <div className="w-full bg-gray-200 rounded-full h-4">
-            <div
-              className="bg-blue-500 h-4 rounded-full transition-all duration-1000 ease-linear"
-              style={{ width: `${progress}%` }}
-            ></div>
-          </div>
-        </div>
-      ) : (
-        <div className="flex justify-center mt-4">
-          <button
-            onClick={() => setIsEditing(true)}
-            className="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600 disabled:opacity-50 mr-2"
-            disabled={isProcessing}
-          >
-            Edit
-          </button>
-          <button
-            onClick={() => setIsProcessing(true)}
-            className="bg-blue-500 text-white text-xl px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50"
-            disabled={isProcessing}
-          >
-            →
-          </button>
-        </div>
-      )}
+      <div className="flex justify-center mt-4">
+        <button
+          onClick={() => setViewMode('form')}
+          className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 disabled:opacity-50 mr-2"
+          disabled={isNavigating}
+        >
+          Add Another FAQ
+        </button>
+        <button
+          onClick={handleComplete}
+          className="bg-blue-500 text-white text-xl px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50"
+          disabled={isNavigating}
+        >
+          →
+        </button>
+      </div>
     </div>
   );
 
-  if (isCompleted) {
-    return isEditing ? renderForm(true) : renderView();
-  }
-
-  return renderForm();
+  return (
+    <div className="max-w-2xl mx-auto">
+      <div className="flex justify-between gap-2 mb-6">
+        <div
+          className={`flex-1 text-center py-2 rounded-l-lg ${
+            faqsData.length > 0 ? 'bg-green-500 text-white' : 'bg-gray-200 text-gray-600'
+          }`}
+        >
+          1. Add FAQs
+        </div>
+        <div
+          className={`flex-1 text-center py-2 rounded-r-lg ${
+            isCompleted ? 'bg-green-500 text-white' : 'bg-gray-200 text-gray-600'
+          }`}
+        >
+          2. Review FAQs
+        </div>
+      </div>
+      {viewMode === 'form' ? renderForm() : renderReview()}
+    </div>
+  );
 }

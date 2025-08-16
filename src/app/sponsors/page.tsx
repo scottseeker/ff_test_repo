@@ -1,4 +1,5 @@
 'use client';
+
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStore } from '../store/useStore';
@@ -22,25 +23,18 @@ export default function Sponsors() {
   const [isNavigating, setIsNavigating] = useState(false);
 
   useEffect(() => {
-    if (isCompleted || sponsorsData.length > 0) {
-      setViewMode('review');
-    } else {
-      setViewMode('form');
-    }
-  }, [isCompleted, sponsorsData]);
+    setViewMode((isCompleted || sponsorsData.length > 0) ? 'review' : 'form');
+  }, []); // Empty dependency array to run only on mount
 
   const addOrUpdateSponsor = (switchToReview = false) => {
-    if (currentSponsorName.trim()) {
+    const isValid = currentSponsorName.trim() && (currentDocuments.length > 0 || (editingIndex !== -1 && sponsorsData[editingIndex].documents.length > 0));
+    if (isValid) {
       const documentsToUse =
         currentDocuments.length > 0
           ? [...currentDocuments]
           : editingIndex !== -1
           ? sponsorsData[editingIndex].documents
           : [];
-      if (documentsToUse.length === 0 && editingIndex === -1) {
-        alert('Please provide at least one document for a new sponsor.');
-        return;
-      }
       const newSponsor = { name: currentSponsorName.trim(), documents: documentsToUse };
       let updatedSponsors = [...sponsorsData];
       if (editingIndex !== -1) {
@@ -52,13 +46,11 @@ export default function Sponsors() {
       setSponsorsData(updatedSponsors);
       setCurrentSponsorName('');
       setCurrentDocuments([]);
-      if (switchToReview) {
-        setViewMode('review');
-      }
-    } else if (switchToReview && sponsorsData.length > 0) {
+    }
+    if (switchToReview && (isValid || sponsorsData.length > 0)) {
       setViewMode('review');
-    } else {
-      alert('Please provide a sponsor name.');
+    } else if (!isValid && !switchToReview) {
+      alert('Please provide a sponsor name and at least one document.');
     }
   };
 
