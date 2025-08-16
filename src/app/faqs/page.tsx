@@ -139,7 +139,7 @@ export default function FAQs() {
           className="bg-blue-500 text-white text-xl px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50 mr-2"
           disabled={isNavigating}
         >
-          →
+          Review FAQs
         </button>
         {(currentQuestion || currentAnswer || editingIndex !== -1) && (
           <button
@@ -163,22 +163,22 @@ export default function FAQs() {
       <h1 className="text-3xl font-bold mb-4">Review FAQs</h1>
       {faqsData.length > 0 ? (
         faqsData.map((faq, index) => (
-          <Card key={index} title={`Q: ${faq.question}`}>
-            <p>A: {faq.answer}</p>
+          <Card key={index} title={`Question: ${faq.question}`}>
+            <p>Answer: {faq.answer}</p>
             <div className="flex justify-end mt-2">
               <button
                 onClick={() => handleEdit(index)}
-                className="bg-yellow-500 text-white px-2 py-1 rounded mr-2 hover:bg-yellow-600 disabled:opacity-50"
+                className="text-yellow-500 px-2 py-1 rounded mr-2 hover:bg-yellow-600 hover:text-white disabled:opacity-50"
                 disabled={isNavigating}
               >
-                Edit
+                ✏️
               </button>
               <button
                 onClick={() => handleDelete(index)}
-                className="bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600 disabled:opacity-50"
+                className="text-red-500 px-2 py-1 rounded hover:bg-red-600 hover:text-white disabled:opacity-50"
                 disabled={isNavigating}
               >
-                Delete
+                🗑️
               </button>
             </div>
           </Card>
