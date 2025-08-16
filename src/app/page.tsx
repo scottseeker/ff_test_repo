@@ -9,17 +9,15 @@ export default function Overview() {
   const { setCurrentStep, completedSteps } = useStore();
 
   const steps = [
-    { name: 'Providers', key: 'providers' },
+    { name: 'Sponsors', key: 'sponsors' },
     { name: 'FAQs', key: 'faqs' },
-    { name: 'Verify', key: 'verify' },
-    { name: 'Refine', key: 'refine' },
-    { name: 'Simulate', key: 'simulate' },
+    { name: 'Test', key: 'test' },
     { name: 'Publish', key: 'publish' },
   ];
 
   const handleNext = () => {
-    setCurrentStep('providers');
-    router.push('/providers');
+    setCurrentStep('sponsors');
+    router.push('/sponsors');
   };
 
   return (
@@ -44,12 +42,14 @@ export default function Overview() {
           ))}
         </ul>
       </Card>
-      <button
-        onClick={handleNext}
-        className="mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
-      >
-        Continue
-      </button>
+      <div className="flex justify-center mt-4">
+        <button
+          onClick={handleNext}
+          className="bg-blue-500 text-white text-xl px-4 py-2 rounded hover:bg-blue-600"
+        >
+          →
+        </button>
+      </div>
     </div>
   );
 }

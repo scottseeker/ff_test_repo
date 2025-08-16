@@ -4,69 +4,69 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStore } from '../store/useStore';
 
-interface Provider {
+interface Sponsor {
   name: string;
   documents: File[];
 }
 
-export default function Providers() {
+export default function Sponsors() {
   const router = useRouter();
-  const { providersData, setProvidersData, setCurrentStep, setCompletedSteps, completedSteps } = useStore();
+  const { sponsorsData, setSponsorsData, setCurrentStep, setCompletedSteps, completedSteps } = useStore();
 
-  const isCompleted = completedSteps.includes('providers');
+  const isCompleted = completedSteps.includes('sponsors');
 
   const [isEditing, setIsEditing] = useState(false);
-  const [localProviders, setLocalProviders] = useState<Provider[]>([]);
-  const [currentProviderName, setCurrentProviderName] = useState('');
+  const [localSponsors, setLocalSponsors] = useState<Sponsor[]>([]);
+  const [currentSponsorName, setCurrentSponsorName] = useState('');
   const [currentDocuments, setCurrentDocuments] = useState<File[]>([]);
   const [editingIndex, setEditingIndex] = useState(-1);
   const [isNavigating, setIsNavigating] = useState(false);
 
   useEffect(() => {
     if (isCompleted && isEditing) {
-      setLocalProviders([...providersData]);
+      setLocalSponsors([...sponsorsData]);
     }
-  }, [isCompleted, isEditing, providersData]);
+  }, [isCompleted, isEditing, sponsorsData]);
 
-  const addOrUpdateProvider = () => {
-    if (currentProviderName.trim()) {
+  const addOrUpdateSponsor = () => {
+    if (currentSponsorName.trim()) {
       const documentsToUse =
         currentDocuments.length > 0
           ? [...currentDocuments]
           : editingIndex !== -1
-          ? localProviders[editingIndex].documents
+          ? localSponsors[editingIndex].documents
           : [];
       if (documentsToUse.length === 0 && editingIndex === -1) {
-        alert('Please provide at least one document for a new provider.');
+        alert('Please provide at least one document for a new sponsor.');
         return;
       }
-      const newProvider = { name: currentProviderName.trim(), documents: documentsToUse };
-      let updatedProviders;
+      const newSponsor = { name: currentSponsorName.trim(), documents: documentsToUse };
+      let updatedSponsors;
       if (editingIndex !== -1) {
-        updatedProviders = [...localProviders];
-        updatedProviders[editingIndex] = newProvider;
+        updatedSponsors = [...localSponsors];
+        updatedSponsors[editingIndex] = newSponsor;
         setEditingIndex(-1);
       } else {
-        updatedProviders = [...localProviders, newProvider];
+        updatedSponsors = [...localSponsors, newSponsor];
       }
-      setLocalProviders(updatedProviders);
-      setCurrentProviderName('');
+      setLocalSponsors(updatedSponsors);
+      setCurrentSponsorName('');
       setCurrentDocuments([]);
     } else {
-      alert('Please provide a provider name.');
+      alert('Please provide a sponsor name.');
     }
   };
 
   const handleEdit = (index: number) => {
-    const provider = localProviders[index];
-    setCurrentProviderName(provider.name);
+    const sponsor = localSponsors[index];
+    setCurrentSponsorName(sponsor.name);
     setCurrentDocuments([]);
     setEditingIndex(index);
   };
 
   const handleDelete = (index: number) => {
-    const updated = localProviders.filter((_, i) => i !== index);
-    setLocalProviders(updated);
+    const updated = localSponsors.filter((_, i) => i !== index);
+    setLocalSponsors(updated);
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -77,35 +77,35 @@ export default function Providers() {
   };
 
   const handleSave = () => {
-    if (localProviders.length > 0 && localProviders.every((p) => p.documents.length > 0)) {
-      setProvidersData(localProviders);
+    if (localSponsors.length > 0 && localSponsors.every((p) => p.documents.length > 0)) {
+      setSponsorsData(localSponsors);
       setIsEditing(false);
     } else {
-      alert('Please ensure all providers have at least one document.');
+      alert('Please ensure all sponsors have at least one document.');
     }
   };
 
   const handleComplete = () => {
-    if (localProviders.length > 0 && localProviders.every((p) => p.documents.length > 0)) {
-      setProvidersData(localProviders);
-      setCompletedSteps([...completedSteps, 'providers']);
+    if (localSponsors.length > 0 && localSponsors.every((p) => p.documents.length > 0)) {
+      setSponsorsData(localSponsors);
+      setCompletedSteps([...completedSteps, 'sponsors']);
       setCurrentStep('faqs');
       setIsNavigating(true);
       router.push('/faqs');
     } else {
-      alert('Please add at least one provider with at least one document.');
+      alert('Please add at least one sponsor with at least one document.');
     }
   };
 
   const renderForm = (isEditMode: boolean = false) => (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-3xl font-bold mb-4">{isEditMode ? 'Providers (Editing)' : 'Providers'}</h1>
+      <h1 className="text-3xl font-bold mb-4">{isEditMode ? 'Sponsors (Editing)' : 'Sponsors'}</h1>
       <div className="mb-4">
         <input
           type="text"
-          value={currentProviderName}
-          onChange={(e) => setCurrentProviderName(e.target.value)}
-          placeholder="Provider Name"
+          value={currentSponsorName}
+          onChange={(e) => setCurrentSponsorName(e.target.value)}
+          placeholder="Sponsor Name"
           className="border p-2 mr-2"
           disabled={isNavigating}
         />
@@ -117,18 +117,18 @@ export default function Providers() {
           disabled={isNavigating}
         />
         <button
-          onClick={addOrUpdateProvider}
+          onClick={addOrUpdateSponsor}
           className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 disabled:opacity-50"
           disabled={isNavigating}
         >
-          {editingIndex !== -1 ? 'Update Provider' : 'Add Provider'}
+          {editingIndex !== -1 ? 'Update Sponsor' : 'Add Sponsor'}
         </button>
       </div>
       {editingIndex !== -1 && (
         <div className="mb-4">
           <p>Current documents (will be kept if no new upload):</p>
           <ul className="ml-4 list-disc">
-            {localProviders[editingIndex].documents.map((doc, docIndex) => (
+            {localSponsors[editingIndex].documents.map((doc, docIndex) => (
               <li key={docIndex} className="text-sm text-gray-600">
                 {doc.name}
               </li>
@@ -137,10 +137,10 @@ export default function Providers() {
         </div>
       )}
       <ul className="mb-4 space-y-4">
-        {localProviders.map((provider, index) => (
+        {localSponsors.map((sponsor, index) => (
           <li key={index}>
             <div className="font-medium flex justify-between items-center">
-              {provider.name}
+              {sponsor.name}
               <div>
                 <button
                   onClick={() => handleEdit(index)}
@@ -159,7 +159,7 @@ export default function Providers() {
               </div>
             </div>
             <ul className="ml-4 list-disc">
-              {provider.documents.map((doc, docIndex) => (
+              {sponsor.documents.map((doc, docIndex) => (
                 <li key={docIndex} className="text-sm text-gray-600">
                   {doc.name}
                 </li>
@@ -168,35 +168,37 @@ export default function Providers() {
           </li>
         ))}
       </ul>
-      <button
-        onClick={isEditMode ? handleSave : handleComplete}
-        className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50"
-        disabled={isNavigating}
-      >
-        Continue
-      </button>
-      {isEditMode && (
+      <div className="flex justify-center mt-4">
         <button
-          onClick={() => setIsEditing(false)}
-          className="ml-2 bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 disabled:opacity-50"
+          onClick={isEditMode ? handleSave : handleComplete}
+          className="bg-blue-500 text-white text-xl px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50"
           disabled={isNavigating}
         >
-          Cancel
+          →
         </button>
-      )}
+        {isEditMode && (
+          <button
+            onClick={() => setIsEditing(false)}
+            className="ml-2 bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 disabled:opacity-50"
+            disabled={isNavigating}
+          >
+            Cancel
+          </button>
+        )}
+      </div>
     </div>
   );
 
   const renderView = () => (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-3xl font-bold mb-4">Providers (Completed)</h1>
-      {providersData.length > 0 ? (
+      <h1 className="text-3xl font-bold mb-4">Sponsors (Completed)</h1>
+      {sponsorsData.length > 0 ? (
         <ul className="space-y-4">
-          {providersData.map((provider, index) => (
+          {sponsorsData.map((sponsor, index) => (
             <li key={index}>
-              <div className="font-medium">{provider.name}</div>
+              <div className="font-medium">{sponsor.name}</div>
               <ul className="ml-4 list-disc">
-                {provider.documents.map((doc, docIndex) => (
+                {sponsor.documents.map((doc, docIndex) => (
                   <li key={docIndex} className="text-sm text-gray-600">
                     {doc.name}
                   </li>
@@ -206,25 +208,27 @@ export default function Providers() {
           ))}
         </ul>
       ) : (
-        <p className="text-gray-500">No providers added.</p>
+        <p className="text-gray-500">No sponsors added.</p>
       )}
-      <button
-        onClick={() => setIsEditing(true)}
-        className="mt-4 bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600 disabled:opacity-50"
-        disabled={isNavigating}
-      >
-        Edit
-      </button>
-      <button
-        onClick={() => {
-          setIsNavigating(true);
-          router.push('/faqs');
-        }}
-        className="mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50"
-        disabled={isNavigating}
-      >
-        Continue
-      </button>
+      <div className="flex justify-center mt-4">
+        <button
+          onClick={() => setIsEditing(true)}
+          className="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600 disabled:opacity-50 mr-2"
+          disabled={isNavigating}
+        >
+          Edit
+        </button>
+        <button
+          onClick={() => {
+            setIsNavigating(true);
+            router.push('/faqs');
+          }}
+          className="bg-blue-500 text-white text-xl px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50"
+          disabled={isNavigating}
+        >
+          →
+        </button>
+      </div>
     </div>
   );
 

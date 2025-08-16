@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-interface Provider {
+interface Sponsor {
   name: string;
   documents: File[];
 }
@@ -13,8 +13,8 @@ interface FAQ {
 interface AppState {
   currentStep: string;
   setCurrentStep: (step: string) => void;
-  providersData: Provider[];
-  setProvidersData: (data: Provider[]) => void;
+  sponsorsData: Sponsor[];
+  setSponsorsData: (data: Sponsor[]) => void;
   faqsData: FAQ[];
   setFaqsData: (data: FAQ[]) => void;
   completedSteps: string[];
@@ -24,8 +24,8 @@ interface AppState {
 export const useStore = create<AppState>((set) => ({
   currentStep: 'overview',
   setCurrentStep: (step) => set({ currentStep: step }),
-  providersData: [],
-  setProvidersData: (data) => set({ providersData: data }),
+  sponsorsData: [],
+  setSponsorsData: (data) => set({ sponsorsData: data }),
   faqsData: [],
   setFaqsData: (data) => set({ faqsData: data }),
   completedSteps: [],
