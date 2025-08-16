@@ -9,10 +9,27 @@ export default function Overview() {
   const { setCurrentStep, completedSteps } = useStore();
 
   const steps = [
-    { name: 'Sponsors', key: 'sponsors' },
-    { name: 'FAQs', key: 'faqs' },
-    { name: 'Test', key: 'test' },
-    { name: 'Publish', key: 'publish' },
+    {
+      name: 'Sponsors',
+      key: 'sponsors',
+      description: 'Add plan sponsor policy documents',
+    },
+    {
+      name: 'FAQs',
+      key: 'faqs',
+      description:
+        'Add Frequently Asked Questions. We will then use the provided data to prompt a few more Frequently Asked Question responses if the data does not already exist',
+    },
+    {
+      name: 'Test',
+      key: 'test',
+      description: 'Simulate the employee search experience using data uploaded in previous steps.',
+    },
+    {
+      name: 'Publish',
+      key: 'publish',
+      description: 'Final review and publish of data for employees',
+    },
   ];
 
   const handleNext = () => {
@@ -22,32 +39,38 @@ export default function Overview() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-3xl font-bold mb-4">Overview</h1>
-      <p className="mb-6">Let&apos;s get started building your benefit database</p>
-      <Card title="Progress Checklist">
-        <ul className="space-y-2">
-          {steps.map((step) => (
-            <li key={step.key} className="flex items-center">
-              <span
-                className={`w-5 h-5 mr-2 flex items-center justify-center rounded-full ${
-                  completedSteps.includes(step.key)
-                    ? 'bg-green-500 text-white'
-                    : 'bg-gray-200 text-gray-500'
-                }`}
-              >
-                {completedSteps.includes(step.key) ? '✔' : '○'}
-              </span>
-              <span>{step.name}</span>
-            </li>
-          ))}
-        </ul>
-      </Card>
+      <h1 className="text-3xl font-bold mb-4">Build a library of benefits information for your employees</h1>
+      <p className="mb-6">We will walk you through the uploading, testing, and publishing the necessary data so that your employees can have the benefits information they need quickly.</p>
+      <div className="flex flex-row gap-4 mb-6">
+        {steps.map((step) => (
+          <Card
+            key={step.key}
+            title={
+              <div className="flex items-center">
+                <span
+                  className={`w-5 h-5 mr-2 flex items-center justify-center rounded-full ${
+                    completedSteps.includes(step.key)
+                      ? 'bg-green-500 text-white'
+                      : 'bg-gray-200 text-gray-500'
+                  }`}
+                >
+                  {completedSteps.includes(step.key) ? '✔' : '○'}
+                </span>
+                <span>{step.name}</span>
+              </div>
+            }
+            className="flex-1 min-w-[150px]"
+          >
+            <p className="text-sm text-gray-600">{step.description}</p>
+          </Card>
+        ))}
+      </div>
       <div className="flex justify-center mt-4">
         <button
           onClick={handleNext}
           className="bg-blue-500 text-white text-xl px-4 py-2 rounded hover:bg-blue-600"
         >
-          →
+          Get Started
         </button>
       </div>
     </div>
