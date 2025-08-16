@@ -225,9 +225,11 @@ export default function Sponsors() {
     { label: '2. Review Plan Sponsors', isCompleted: isCompleted },
   ];
 
+  const activeStepIndex = viewMode === 'form' ? 0 : 1;
+
   return (
     <div className="max-w-2xl mx-auto">
-      <ProgressBar steps={progressSteps} />
+      <ProgressBar steps={progressSteps} activeStepIndex={activeStepIndex} />
       {viewMode === 'form' ? renderForm() : renderReview()}
     </div>
   );
