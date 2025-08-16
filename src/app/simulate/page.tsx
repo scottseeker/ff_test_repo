@@ -7,6 +7,7 @@ import Card from '../components/Card';
 
 export default function Simulate() {
   const [searchTerm, setSearchTerm] = useState('');
+  const [isNavigating, setIsNavigating] = useState(false);
   const { setCompletedSteps, completedSteps, setCurrentStep } = useStore();
   const router = useRouter();
 
@@ -25,6 +26,7 @@ export default function Simulate() {
         onChange={(e) => setSearchTerm(e.target.value)}
         placeholder="Search..."
         className="border p-2 w-full mb-4"
+        disabled={isNavigating}
       />
       {searchTerm.trim() && (
         <Card title="Search Result">
@@ -33,12 +35,14 @@ export default function Simulate() {
       )}
       <button
         onClick={() => {
+          setIsNavigating(true);
           setCurrentStep('publish');
           router.push('/publish');
         }}
-        className="mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+        className="mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50"
+        disabled={isNavigating}
       >
-        Next
+        Continue
       </button>
     </div>
   );
