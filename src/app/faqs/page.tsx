@@ -80,9 +80,9 @@ export default function FAQs() {
 
   const handleComplete = () => {
     setCompletedSteps([...completedSteps, 'faqs']);
-    setCurrentStep('test');
+    setCurrentStep('refine');
     setIsNavigating(true);
-    router.push('/test');
+    router.push('/refine');
   };
 
   const renderForm = () => (
@@ -199,7 +199,7 @@ export default function FAQs() {
           className="bg-blue-500 text-white text-xl px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50"
           disabled={isNavigating}
         >
-          →
+          Continue to Refinement
         </button>
       </div>
     </div>

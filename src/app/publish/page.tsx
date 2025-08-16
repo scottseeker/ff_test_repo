@@ -20,12 +20,12 @@ export default function Publish() {
       <h2 className="text-2xl font-semibold mt-6 mb-4">Sponsors</h2>
       {sponsorsData.length > 0 ? (
         sponsorsData.map((sponsor, index) => (
-          <Card key={index} title={sponsor.name}>
-            <ul className="ml-4 list-disc">
+          <Card key={index} title="Plan Sponsor Name">
+            <p className="text-gray-600 mb-2">{sponsor.name}</p>
+            <p className="text-sm font-medium text-gray-700 mb-1">Attached Documents:</p>
+            <ul className="ml-4 list-disc text-sm text-gray-600">
               {sponsor.documents.map((doc, docIndex) => (
-                <li key={docIndex} className="text-sm">
-                  {doc.name}
-                </li>
+                <li key={docIndex}>{doc.name}</li>
               ))}
             </ul>
           </Card>
@@ -39,8 +39,8 @@ export default function Publish() {
       <h2 className="text-2xl font-semibold mt-6 mb-4">FAQs</h2>
       {faqsData.length > 0 ? (
         faqsData.map((faq, index) => (
-          <Card key={index} title={`Q: ${faq.question}`}>
-            <p>A: {faq.answer}</p>
+          <Card key={index} title={`Question: ${faq.question}`}>
+            <p>Answer: ${faq.answer}</p>
           </Card>
         ))
       ) : (

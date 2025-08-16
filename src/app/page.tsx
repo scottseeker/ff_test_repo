@@ -18,7 +18,12 @@ export default function Overview() {
       name: 'FAQs',
       key: 'faqs',
       description:
-        'Add Frequently Asked Questions. We will then use the provided data to prompt a few more Frequently Asked Question responses if the data does not already exist',
+        'Add Frequently Asked Questions. ',
+    },
+    {
+      name: 'Refine',
+      key: 'refine',
+      description: 'Refine the data to ensure accuracy and completeness',
     },
     {
       name: 'Test',
