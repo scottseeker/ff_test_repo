@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStore } from '../store/useStore';
 import Card from '../components/Card';
+import ProgressBar from '../components/ProgressBar';
 
 interface Sponsor {
   name: string;
@@ -219,24 +220,14 @@ export default function Sponsors() {
     </div>
   );
 
+  const progressSteps = [
+    { label: '1. Add Plan Sponsors', isCompleted: sponsorsData.length > 0 },
+    { label: '2. Review Plan Sponsors', isCompleted: isCompleted },
+  ];
+
   return (
     <div className="max-w-2xl mx-auto">
-      <div className="flex justify-between gap-2 mb-6">
-        <div
-          className={`flex-1 text-center py-2 rounded-l-lg ${
-            sponsorsData.length > 0 ? 'bg-green-500 text-white' : 'bg-gray-200 text-gray-600'
-          }`}
-        >
-          1. Add Plan Sponsors
-        </div>
-        <div
-          className={`flex-1 text-center py-2 rounded-r-lg ${
-            isCompleted ? 'bg-green-500 text-white' : 'bg-gray-200 text-gray-600'
-          }`}
-        >
-          2. Review Plan Sponsors
-        </div>
-      </div>
+      <ProgressBar steps={progressSteps} />
       {viewMode === 'form' ? renderForm() : renderReview()}
     </div>
   );

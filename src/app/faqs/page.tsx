@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useStore } from '../store/useStore';
 import Papa from 'papaparse';
 import Card from '../components/Card';
+import ProgressBar from '../components/ProgressBar';
 
 interface FAQ {
   question: string;
@@ -204,24 +205,14 @@ export default function FAQs() {
     </div>
   );
 
+  const progressSteps = [
+    { label: '1. Add FAQs', isCompleted: faqsData.length > 0 },
+    { label: '2. Review FAQs', isCompleted: isCompleted },
+  ];
+
   return (
     <div className="max-w-2xl mx-auto">
-      <div className="flex justify-between gap-2 mb-6">
-        <div
-          className={`flex-1 text-center py-2 rounded-l-lg ${
-            faqsData.length > 0 ? 'bg-green-500 text-white' : 'bg-gray-200 text-gray-600'
-          }`}
-        >
-          1. Add FAQs
-        </div>
-        <div
-          className={`flex-1 text-center py-2 rounded-r-lg ${
-            isCompleted ? 'bg-green-500 text-white' : 'bg-gray-200 text-gray-600'
-          }`}
-        >
-          2. Review FAQs
-        </div>
-      </div>
+      <ProgressBar steps={progressSteps} />
       {viewMode === 'form' ? renderForm() : renderReview()}
     </div>
   );
