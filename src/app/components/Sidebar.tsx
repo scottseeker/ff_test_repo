@@ -36,9 +36,6 @@ export default function Sidebar() {
 
   return (
     <aside className="w-fit bg-gray-100 p-4 h-screen" style={{ width: 'fit-content', backgroundColor: '#F3F4F6', padding: '1rem', height: '100vh' }}>
-      <h2 className="text-xl font-bold mb-4" style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '1rem' }}>
-        Sections
-      </h2>
       <ul>
         {sections.map((section, index) => (
           <li key={section.key} className="flex items-center mb-2" style={{ display: 'flex', alignItems: 'center', marginBottom: '0.5rem' }}>
