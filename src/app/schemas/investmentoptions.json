@@ -3,7 +3,7 @@
   "properties": {
     "question": {
       "type": "string",
-      "title": "Recordkeeper's name"
+      "title": "Investment options"
     }
   }
 }

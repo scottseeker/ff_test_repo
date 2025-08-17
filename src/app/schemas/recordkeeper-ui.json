@@ -1,10 +1,17 @@
 {
-   "ui:submitButtonOptions": {
-    "props": {
-      "disabled": false,
-      "className": "btn btn-primary"
+   "question": {
+        "ui:widget": "text",
+        "ui:placeholder": "Enter the recordkeeper's name",
+        "ui:options": {
+        "label": true
+        }
     },
-    "norender": false, 
-    "submitText": "Submit Form"
-  }
+    "ui:submitButtonOptions": {
+        "props": {
+        "disabled": false,
+        "className": "btn btn-primary"
+        },
+        "norender": false, 
+        "submitText": "Submit Form"
+    }
 }
