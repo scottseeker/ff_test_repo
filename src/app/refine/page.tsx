@@ -178,11 +178,11 @@ export default function Refine() {
   );
 
   const progressSteps = [
-    { label: '1. Get Started', isCompleted: viewMode === 'review' || isCompleted },
+    { label: '1. Get Started', isCompleted: viewMode === 'loading' || viewMode === 'review' || isCompleted },
     { label: '2. Refine', isCompleted: isCompleted },
   ];
 
-  const activeStepIndex = viewMode === 'form' ? 0 : 1;
+  const activeStepIndex = viewMode === 'form' ? 0 : viewMode === 'loading' ? 0 : 1;
 
   return (
     <div className="max-w-2xl mx-auto">

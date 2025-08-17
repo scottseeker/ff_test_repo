@@ -4,6 +4,37 @@
     "question": {
       "type": "string",
       "title": "Recordkeeper's name"
+    },
+    "hasAdditionalDetails": {
+      "type": "string",
+      "title": "Do you have additional details to provide?",
+      "enum": ["Yes", "No"],
+      "default": "No"
+    }
+  },
+  "dependencies": {
+    "hasAdditionalDetails": {
+      "oneOf": [
+        {
+          "properties": {
+            "hasAdditionalDetails": {
+              "const": "Yes"
+            },
+            "additionalDetails": {
+              "type": "string",
+              "title": "Additional Details"
+            }
+          },
+          "required": ["additionalDetails"]
+        },
+        {
+          "properties": {
+            "hasAdditionalDetails": {
+              "const": "No"
+            }
+          }
+        }
+      ]
     }
   }
 }
