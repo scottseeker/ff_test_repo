@@ -1,6 +1,6 @@
 'use client';
 
-import { FieldTemplateProps, WidgetProps } from '@rjsf/utils';
+import { FieldTemplateProps, WidgetProps, SubmitButtonProps } from '@rjsf/utils';
 
 export const FieldTemplate = ({ id, label, required, children, schema }: FieldTemplateProps) => {
   const isRequired = required && schema.type !== 'object' && schema.type !== 'array';
@@ -43,4 +43,21 @@ export const TextWidget = ({ id, value, onChange, placeholder, disabled }: Widge
     }}
     disabled={disabled}
   />
+);
+
+export const SubmitButton = ({ uiSchema }: SubmitButtonProps) => (
+  <button
+    type="submit"
+    className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
+    style={{
+      backgroundColor: '#2563EB',
+      color: '#FFFFFF',
+      fontSize: '1.125rem',
+      padding: '0.5rem 1rem',
+      borderRadius: '0.25rem',
+    }}
+    disabled={uiSchema?.['ui:disabled']}
+  >
+    Submit
+  </button>
 );

@@ -6,7 +6,7 @@ import { useStore } from '../store/useStore';
 import ProgressBar from '../components/ProgressBar';
 import Form from '@rjsf/core';
 import validator from '@rjsf/validator-ajv8';
-import { FieldTemplate, TextWidget } from '../components/RJSFComponents';
+import { FieldTemplate, TextWidget, SubmitButton } from '../components/RJSFComponents';
 
 const menuItems = [
   { label: 'Recordkeeper', slug: 'recordkeeper' },
@@ -151,7 +151,7 @@ export default function Refine() {
             uiSchema={uiSchema}
             validator={validator}
             onSubmit={console.log}
-            templates={{ FieldTemplate }}
+            templates={{ FieldTemplate, ButtonTemplates: { SubmitButton } }}
             widgets={{ text: TextWidget }}
           />
         ) : (
