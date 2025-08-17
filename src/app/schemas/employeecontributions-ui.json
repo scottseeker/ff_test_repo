@@ -1,0 +1,10 @@
+{
+   "ui:submitButtonOptions": {
+    "props": {
+      "disabled": false,
+      "className": "btn btn-primary"
+    },
+    "norender": false, 
+    "submitText": "Submit Form"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "question": {
+      "type": "string",
+      "title": "Recordkeeper's name"
+    }
+  }
+}
