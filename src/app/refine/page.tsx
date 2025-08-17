@@ -60,7 +60,7 @@ export default function Refine() {
             <div className="text-center mb-2">Building dataset...</div>
             <div className="w-full bg-gray-200 rounded-full h-4">
               <div
-                className="bg-blue-500 h-4 rounded-full transition-all duration-100 ease-linear"
+                className="bg-blue-600 h-4 rounded-full transition-all duration-100 ease-linear"
                 style={{ width: `${progress}%` }}
               ></div>
             </div>
@@ -68,14 +68,14 @@ export default function Refine() {
         ) : (
           <button
             onClick={handleGetStarted}
-            className="bg-blue-500 text-white text-xl px-4 py-2 rounded hover:bg-blue-600"
+            className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700"
             style={{
-              backgroundColor: '#3B82F6',
+              backgroundColor: '#2563EB',
               color: '#FFFFFF',
-              fontSize: '1.25rem',
+              fontSize: '1.125rem',
               padding: '0.5rem 1rem',
               borderRadius: '0.25rem',
-              ':hover': { backgroundColor: '#2563EB' },
+              ':hover': { backgroundColor: '#1D4ED8' },
             }}
           >
             Get Started
@@ -96,14 +96,14 @@ export default function Refine() {
       <div className="flex justify-center mt-4" style={{ display: 'flex', justifyContent: 'center', marginTop: '1rem' }}>
         <button
           onClick={handleComplete}
-          className="bg-blue-500 text-white text-xl px-4 py-2 rounded hover:bg-blue-600"
+          className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700"
           style={{
-            backgroundColor: '#3B82F6',
+            backgroundColor: '#2563EB',
             color: '#FFFFFF',
-            fontSize: '1.25rem',
+            fontSize: '1.125rem',
             padding: '0.5rem 1rem',
             borderRadius: '0.25rem',
-            ':hover': { backgroundColor: '#2563EB' },
+            ':hover': { backgroundColor: '#1D4ED8' },
           }}
         >
           Continue to Testing

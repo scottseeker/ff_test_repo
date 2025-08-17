@@ -88,9 +88,15 @@ export default function Sponsors() {
 
   const renderForm = () => (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-3xl font-bold mb-4">{editingIndex !== -1 ? 'Edit Sponsor' : 'Add Sponsor'}</h1>
-      <div className="mb-4">
-        <label htmlFor="sponsorName" className="block text-sm font-medium text-gray-700 mb-1">
+      <h1 className="text-3xl font-bold mb-4" style={{ fontSize: '1.875rem', fontWeight: '700', marginBottom: '1rem' }}>
+        {editingIndex !== -1 ? 'Edit Sponsor' : 'Add Sponsor'}
+      </h1>
+      <div className="mb-4" style={{ marginBottom: '1rem' }}>
+        <label
+          htmlFor="sponsorName"
+          className="block text-sm font-bold text-gray-700 mb-1"
+          style={{ display: 'block', fontSize: '0.875rem', fontWeight: '700', color: '#4B5563', marginBottom: '0.25rem' }}
+        >
           Plan Sponsor&apos;s Name
         </label>
         <input
@@ -100,11 +106,16 @@ export default function Sponsors() {
           onChange={(e) => setCurrentSponsorName(e.target.value)}
           placeholder="Enter sponsor name"
           className="border p-2 w-full rounded"
+          style={{ border: '1px solid #D1D5DB', padding: '0.5rem', width: '100%', borderRadius: '0.25rem' }}
           disabled={isNavigating}
         />
       </div>
-      <div className="mb-4">
-        <label htmlFor="sponsorDocuments" className="block text-sm font-medium text-gray-700 mb-1">
+      <div className="mb-4" style={{ marginBottom: '1rem' }}>
+        <label
+          htmlFor="sponsorDocuments"
+          className="block text-sm font-bold text-gray-700 mb-1"
+          style={{ display: 'block', fontSize: '0.875rem', fontWeight: '700', color: '#4B5563', marginBottom: '0.25rem' }}
+        >
           Plan Sponsor Documents
         </label>
         <div className="relative">
@@ -114,20 +125,36 @@ export default function Sponsors() {
             multiple
             onChange={handleFileChange}
             className="opacity-0 absolute inset-0 w-full h-full cursor-pointer"
+            style={{ opacity: 0, position: 'absolute', inset: 0, width: '100%', height: '100%', cursor: 'pointer' }}
             disabled={isNavigating}
           />
           <div
             className={`flex items-center justify-center h-32 bg-blue-100 border-2 border-dashed border-blue-300 rounded-lg text-blue-600 text-lg ${
               isNavigating ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-200'
             }`}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              height: '8rem',
+              backgroundColor: '#DBEAFE',
+              border: '2px dashed #93C5FD',
+              borderRadius: '0.5rem',
+              color: '#2563EB',
+              fontSize: '1.125rem',
+              opacity: isNavigating ? 0.5 : 1,
+              cursor: isNavigating ? 'not-allowed' : 'pointer',
+            }}
           >
             Click to Select or Drag & Drop Files
           </div>
         </div>
         {currentDocuments.length > 0 && (
-          <div className="mt-2">
-            <p className="text-sm font-medium text-gray-700">Selected Files:</p>
-            <ul className="ml-4 list-disc text-sm text-gray-600">
+          <div className="mt-2" style={{ marginTop: '0.5rem' }}>
+            <p className="text-sm font-bold text-gray-700" style={{ fontSize: '0.875rem', fontWeight: '700', color: '#4B5563' }}>
+              Selected Files:
+            </p>
+            <ul className="ml-4 list-disc text-sm text-gray-600" style={{ marginLeft: '1rem', listStyleType: 'disc', fontSize: '0.875rem', color: '#4B5563' }}>
               {currentDocuments.map((doc, docIndex) => (
                 <li key={docIndex}>{doc.name}</li>
               ))}
@@ -135,18 +162,34 @@ export default function Sponsors() {
           </div>
         )}
       </div>
-      <div className="flex justify-center mt-4">
+      <div className="flex justify-center mt-4" style={{ display: 'flex', justifyContent: 'center', marginTop: '1rem' }}>
         <button
           onClick={() => addOrUpdateSponsor(false)}
-          className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 disabled:opacity-50 mr-2"
-          disabled={isNavigating}
+          className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50 mr-2"
+          style={{
+            backgroundColor: '#2563EB',
+            color: '#FFFFFF',
+            fontSize: '1.125rem',
+            padding: '0.5rem 1rem',
+            borderRadius: '0.25rem',
+            marginRight: '0.5rem',
+            opacity: isNavigating ? 0.5 : 1,
+          }}
         >
           Add Another Sponsor
         </button>
         <button
           onClick={() => addOrUpdateSponsor(true)}
-          className="bg-blue-500 text-white text-xl px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50 mr-2"
-          disabled={isNavigating}
+          className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50 mr-2"
+          style={{
+            backgroundColor: '#2563EB',
+            color: '#FFFFFF',
+            fontSize: '1.125rem',
+            padding: '0.5rem 1rem',
+            borderRadius: '0.25rem',
+            marginRight: '0.5rem',
+            opacity: isNavigating ? 0.5 : 1,
+          }}
         >
           Review Sponsors
         </button>
@@ -157,8 +200,15 @@ export default function Sponsors() {
               setCurrentDocuments([]);
               setEditingIndex(-1);
             }}
-            className="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 disabled:opacity-50"
-            disabled={isNavigating}
+            className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
+            style={{
+              backgroundColor: '#2563EB',
+              color: '#FFFFFF',
+              fontSize: '1.125rem',
+              padding: '0.5rem 1rem',
+              borderRadius: '0.25rem',
+              opacity: isNavigating ? 0.5 : 1,
+            }}
           >
             Cancel
           </button>
@@ -169,29 +219,46 @@ export default function Sponsors() {
 
   const renderReview = () => (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-3xl font-bold mb-4">Sponsor Review</h1>
+      <h1 className="text-3xl font-bold mb-4" style={{ fontSize: '1.875rem', fontWeight: '700', marginBottom: '1rem' }}>
+        Sponsor Review
+      </h1>
       {sponsorsData.length > 0 ? (
         sponsorsData.map((sponsor, index) => (
           <Card key={index} title="Plan Sponsor Name">
-            <p className="text-gray-600 mb-2">{sponsor.name}</p>
-            <p className="text-sm font-medium text-gray-700 mb-1">Attached Documents:</p>
-            <ul className="ml-4 list-disc text-sm text-gray-600">
+            <p className="text-gray-600 mb-2" style={{ color: '#4B5563', marginBottom: '0.5rem' }}>
+              {sponsor.name}
+            </p>
+            <p className="text-sm font-bold text-gray-700 mb-1" style={{ fontSize: '0.875rem', fontWeight: '700', color: '#4B5563', marginBottom: '0.25rem' }}>
+              Attached Documents:
+            </p>
+            <ul className="ml-4 list-disc text-sm text-gray-600" style={{ marginLeft: '1rem', listStyleType: 'disc', fontSize: '0.875rem', color: '#4B5563' }}>
               {sponsor.documents.map((doc, docIndex) => (
                 <li key={docIndex}>{doc.name}</li>
               ))}
             </ul>
-            <div className="flex justify-end mt-2">
+            <div className="flex justify-end mt-2" style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '0.5rem' }}>
               <button
                 onClick={() => handleEdit(index)}
                 className="text-yellow-500 px-2 py-1 rounded mr-2 hover:bg-yellow-600 hover:text-white disabled:opacity-50"
-                disabled={isNavigating}
+                style={{
+                  color: '#EAB308',
+                  padding: '0.25rem 0.5rem',
+                  borderRadius: '0.25rem',
+                  marginRight: '0.5rem',
+                  opacity: isNavigating ? 0.5 : 1,
+                }}
               >
                 ✏️
               </button>
               <button
                 onClick={() => handleDelete(index)}
                 className="text-red-500 px-2 py-1 rounded hover:bg-red-600 hover:text-white disabled:opacity-50"
-                disabled={isNavigating}
+                style={{
+                  color: '#EF4444',
+                  padding: '0.25rem 0.5rem',
+                  borderRadius: '0.25rem',
+                  opacity: isNavigating ? 0.5 : 1,
+                }}
               >
                 🗑️
               </button>
@@ -199,20 +266,37 @@ export default function Sponsors() {
           </Card>
         ))
       ) : (
-        <p className="text-gray-500">No sponsors added.</p>
+        <p className="text-gray-500" style={{ color: '#6B7280' }}>
+          No sponsors added.
+        </p>
       )}
-      <div className="flex justify-center mt-4">
+      <div className="flex justify-center mt-4" style={{ display: 'flex', justifyContent: 'center', marginTop: '1rem' }}>
         <button
           onClick={() => setViewMode('form')}
-          className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 disabled:opacity-50 mr-2"
-          disabled={isNavigating}
+          className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50 mr-2"
+          style={{
+            backgroundColor: '#2563EB',
+            color: '#FFFFFF',
+            fontSize: '1.125rem',
+            padding: '0.5rem 1rem',
+            borderRadius: '0.25rem',
+            marginRight: '0.5rem',
+            opacity: isNavigating ? 0.5 : 1,
+          }}
         >
           Add Another Sponsor
         </button>
         <button
           onClick={handleComplete}
-          className="bg-blue-500 text-white text-xl px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50"
-          disabled={isNavigating}
+          className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
+          style={{
+            backgroundColor: '#2563EB',
+            color: '#FFFFFF',
+            fontSize: '1.125rem',
+            padding: '0.5rem 1rem',
+            borderRadius: '0.25rem',
+            opacity: isNavigating ? 0.5 : 1,
+          }}
         >
           Continue to FAQs
         </button>

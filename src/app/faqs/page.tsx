@@ -87,9 +87,15 @@ export default function FAQs() {
 
   const renderForm = () => (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-3xl font-bold mb-4">{editingIndex !== -1 ? 'Edit FAQ' : 'Add FAQ'}</h1>
-      <div className="mb-4">
-        <label htmlFor="faqQuestion" className="block text-sm font-medium text-gray-700 mb-1">
+      <h1 className="text-3xl font-bold mb-4" style={{ fontSize: '1.875rem', fontWeight: '700', marginBottom: '1rem' }}>
+        {editingIndex !== -1 ? 'Edit FAQ' : 'Add FAQ'}
+      </h1>
+      <div className="mb-4" style={{ marginBottom: '1rem' }}>
+        <label
+          htmlFor="faqQuestion"
+          className="block text-sm font-bold text-gray-700 mb-1"
+          style={{ display: 'block', fontSize: '0.875rem', fontWeight: '700', color: '#4B5563', marginBottom: '0.25rem' }}
+        >
           Question
         </label>
         <input
@@ -99,9 +105,14 @@ export default function FAQs() {
           onChange={(e) => setCurrentQuestion(e.target.value)}
           placeholder="Enter question"
           className="border p-2 w-full rounded mb-2"
+          style={{ border: '1px solid #D1D5DB', padding: '0.5rem', width: '100%', borderRadius: '0.25rem', marginBottom: '0.5rem' }}
           disabled={isNavigating}
         />
-        <label htmlFor="faqAnswer" className="block text-sm font-medium text-gray-700 mb-1">
+        <label
+          htmlFor="faqAnswer"
+          className="block text-sm font-bold text-gray-700 mb-1"
+          style={{ display: 'block', fontSize: '0.875rem', fontWeight: '700', color: '#4B5563', marginBottom: '0.25rem' }}
+        >
           Answer
         </label>
         <textarea
@@ -110,11 +121,16 @@ export default function FAQs() {
           onChange={(e) => setCurrentAnswer(e.target.value)}
           placeholder="Enter answer"
           className="border p-2 w-full rounded"
+          style={{ border: '1px solid #D1D5DB', padding: '0.5rem', width: '100%', borderRadius: '0.25rem' }}
           disabled={isNavigating}
         />
       </div>
-      <div className="mb-4">
-        <label htmlFor="faqCSV" className="block text-sm font-medium text-gray-700 mb-1">
+      <div className="mb-4" style={{ marginBottom: '1rem' }}>
+        <label
+          htmlFor="faqCSV"
+          className="block text-sm font-bold text-gray-700 mb-1"
+          style={{ display: 'block', fontSize: '0.875rem', fontWeight: '700', color: '#4B5563', marginBottom: '0.25rem' }}
+        >
           Upload FAQs (CSV)
         </label>
         <input
@@ -123,21 +139,38 @@ export default function FAQs() {
           accept=".csv"
           onChange={handleCSVUpload}
           className="border p-2 w-full rounded"
+          style={{ border: '1px solid #D1D5DB', padding: '0.5rem', width: '100%', borderRadius: '0.25rem' }}
           disabled={isNavigating}
         />
       </div>
-      <div className="flex justify-center mt-4">
+      <div className="flex justify-center mt-4" style={{ display: 'flex', justifyContent: 'center', marginTop: '1rem' }}>
         <button
           onClick={() => addOrUpdateFAQ(false)}
-          className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 disabled:opacity-50 mr-2"
-          disabled={isNavigating}
+          className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50 mr-2"
+          style={{
+            backgroundColor: '#2563EB',
+            color: '#FFFFFF',
+            fontSize: '1.125rem',
+            padding: '0.5rem 1rem',
+            borderRadius: '0.25rem',
+            marginRight: '0.5rem',
+            opacity: isNavigating ? 0.5 : 1,
+          }}
         >
           Add Another FAQ
         </button>
         <button
           onClick={() => addOrUpdateFAQ(true)}
-          className="bg-blue-500 text-white text-xl px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50 mr-2"
-          disabled={isNavigating}
+          className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50 mr-2"
+          style={{
+            backgroundColor: '#2563EB',
+            color: '#FFFFFF',
+            fontSize: '1.125rem',
+            padding: '0.5rem 1rem',
+            borderRadius: '0.25rem',
+            marginRight: '0.5rem',
+            opacity: isNavigating ? 0.5 : 1,
+          }}
         >
           Review FAQs
         </button>
@@ -148,8 +181,15 @@ export default function FAQs() {
               setCurrentAnswer('');
               setEditingIndex(-1);
             }}
-            className="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 disabled:opacity-50"
-            disabled={isNavigating}
+            className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
+            style={{
+              backgroundColor: '#2563EB',
+              color: '#FFFFFF',
+              fontSize: '1.125rem',
+              padding: '0.5rem 1rem',
+              borderRadius: '0.25rem',
+              opacity: isNavigating ? 0.5 : 1,
+            }}
           >
             Cancel
           </button>
@@ -160,23 +200,38 @@ export default function FAQs() {
 
   const renderReview = () => (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-3xl font-bold mb-4">Review FAQs</h1>
+      <h1 className="text-3xl font-bold mb-4" style={{ fontSize: '1.875rem', fontWeight: '700', marginBottom: '1rem' }}>
+        Review FAQs
+      </h1>
       {faqsData.length > 0 ? (
         faqsData.map((faq, index) => (
           <Card key={index} title={`Question: ${faq.question}`}>
-            <p>Answer: {faq.answer}</p>
-            <div className="flex justify-end mt-2">
+            <p className="text-gray-600" style={{ color: '#4B5563' }}>
+              Answer: {faq.answer}
+            </p>
+            <div className="flex justify-end mt-2" style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '0.5rem' }}>
               <button
                 onClick={() => handleEdit(index)}
                 className="text-yellow-500 px-2 py-1 rounded mr-2 hover:bg-yellow-600 hover:text-white disabled:opacity-50"
-                disabled={isNavigating}
+                style={{
+                  color: '#EAB308',
+                  padding: '0.25rem 0.5rem',
+                  borderRadius: '0.25rem',
+                  marginRight: '0.5rem',
+                  opacity: isNavigating ? 0.5 : 1,
+                }}
               >
                 ✏️
               </button>
               <button
                 onClick={() => handleDelete(index)}
                 className="text-red-500 px-2 py-1 rounded hover:bg-red-600 hover:text-white disabled:opacity-50"
-                disabled={isNavigating}
+                style={{
+                  color: '#EF4444',
+                  padding: '0.25rem 0.5rem',
+                  borderRadius: '0.25rem',
+                  opacity: isNavigating ? 0.5 : 1,
+                }}
               >
                 🗑️
               </button>
@@ -184,20 +239,37 @@ export default function FAQs() {
           </Card>
         ))
       ) : (
-        <p className="text-gray-500">No FAQs added.</p>
+        <p className="text-gray-500" style={{ color: '#6B7280' }}>
+          No FAQs added.
+        </p>
       )}
-      <div className="flex justify-center mt-4">
+      <div className="flex justify-center mt-4" style={{ display: 'flex', justifyContent: 'center', marginTop: '1rem' }}>
         <button
           onClick={() => setViewMode('form')}
-          className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 disabled:opacity-50 mr-2"
-          disabled={isNavigating}
+          className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50 mr-2"
+          style={{
+            backgroundColor: '#2563EB',
+            color: '#FFFFFF',
+            fontSize: '1.125rem',
+            padding: '0.5rem 1rem',
+            borderRadius: '0.25rem',
+            marginRight: '0.5rem',
+            opacity: isNavigating ? 0.5 : 1,
+          }}
         >
           Add Another FAQ
         </button>
         <button
           onClick={handleComplete}
-          className="bg-blue-500 text-white text-xl px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50"
-          disabled={isNavigating}
+          className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
+          style={{
+            backgroundColor: '#2563EB',
+            color: '#FFFFFF',
+            fontSize: '1.125rem',
+            padding: '0.5rem 1rem',
+            borderRadius: '0.25rem',
+            opacity: isNavigating ? 0.5 : 1,
+          }}
         >
           Continue to Refinement
         </button>
