@@ -22,7 +22,7 @@ export default function Refine() {
 
   const isCompleted = completedSteps.includes('refine');
   const hasRefinementData = Object.keys(refinementData).length > 0;
-  const [viewMode, setViewMode] = useState<'form' | 'review' | 'loading'>((isCompleted || hasRefinementData) ? 'review' : 'form');
+  const [viewMode, setViewMode] = useState<'form' | 'review' | 'loading' | 'completing'>((isCompleted || hasRefinementData) ? 'review' : 'form');
   const [progress, setProgress] = useState(0);
   const [selected, setSelected] = useState(menuItems[0].slug);
 
@@ -31,7 +31,7 @@ export default function Refine() {
   }, [setCurrentStep]);
 
   useEffect(() => {
-    if (viewMode === 'loading') {
+    if (viewMode === 'loading' || viewMode === 'completing') {
       const duration = 10000; // 10 seconds
       const increment = 100 / (duration / 100); // Increase progress by 1% every 100ms
       let currentProgress = 0;
@@ -41,7 +41,11 @@ export default function Refine() {
         setProgress(Math.min(currentProgress, 100));
         if (currentProgress >= 100) {
           clearInterval(interval);
-          setViewMode('review');
+          if (viewMode === 'loading') {
+            setViewMode('review');
+          } else if (viewMode === 'completing') {
+            setViewMode('completed');
+          }
         }
       }, 100);
 
@@ -55,6 +59,10 @@ export default function Refine() {
 
   const handleComplete = () => {
     setCompletedSteps([...completedSteps, 'refine']);
+    setViewMode('completing');
+  };
+
+  const handleContinue = () => {
     setCurrentStep('test');
     router.push('/test');
   };
@@ -130,31 +138,63 @@ export default function Refine() {
         </h1>
         <RefineForm slug={selected} />
         <div className="flex justify-center mt-4" style={{ display: 'flex', justifyContent: 'center', marginTop: '1rem' }}>
-          <button
-            onClick={handleComplete}
-            className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700"
-            style={{
-              backgroundColor: '#2563EB',
-              color: '#FFFFFF',
-              fontSize: '1.125rem',
-              padding: '0.5rem 1rem',
-              borderRadius: '0.25rem',
-              ':hover': { backgroundColor: '#1D4ED8' },
-            }}
-          >
-            Continue to Testing
-          </button>
+          {viewMode === 'completing' ? (
+            <div className="w-full max-w-md">
+              <div className="text-center mb-2">Please wait while we update your SmartBenefits library</div>
+              <div className="w-full bg-gray-200 rounded-full h-4">
+                <div
+                  className="bg-blue-600 h-4 rounded-full transition-all duration-100 ease-linear"
+                  style={{ width: `${progress}%` }}
+                ></div>
+              </div>
+            </div>
+          ) : viewMode === 'completed' ? (
+            <div className="text-center">
+              <p className="mb-4 text-lg" style={{ marginBottom: '1rem', fontSize: '1.125rem' }}>
+                Refinement Complete!
+              </p>
+              <button
+                onClick={handleContinue}
+                className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700"
+                style={{
+                  backgroundColor: '#2563EB',
+                  color: '#FFFFFF',
+                  fontSize: '1.125rem',
+                  padding: '0.5rem 1rem',
+                  borderRadius: '0.25rem',
+                  ':hover': { backgroundColor: '#1D4ED8' },
+                }}
+              >
+                Continue
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={handleComplete}
+              className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700"
+              style={{
+                backgroundColor: '#2563EB',
+                color: '#FFFFFF',
+                fontSize: '1.125rem',
+                padding: '0.5rem 1rem',
+                borderRadius: '0.25rem',
+                ':hover': { backgroundColor: '#1D4ED8' },
+              }}
+            >
+              Complete Refinement
+            </button>
+          )}
         </div>
       </div>
     </div>
   );
 
   const progressSteps = [
-    { label: '1. Get Started', isCompleted: viewMode === 'loading' || viewMode === 'review' || isCompleted },
-    { label: '2. Refine', isCompleted: isCompleted },
+    { label: '1. Get Started', isCompleted: viewMode === 'loading' || viewMode === 'review' || viewMode === 'completing' || viewMode === 'completed' || isCompleted },
+    { label: '2. Refine', isCompleted: isCompleted || viewMode === 'completed' },
   ];
 
-  const activeStepIndex = viewMode === 'form' ? 0 : viewMode === 'loading' ? 0 : 1;
+  const activeStepIndex = viewMode === 'form' || viewMode === 'loading' ? 0 : 1;
 
   return (
     <div className="max-w-2xl mx-auto">

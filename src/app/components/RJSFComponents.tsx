@@ -48,13 +48,15 @@ export const TextWidget = ({ id, value, onChange, placeholder, disabled }: Widge
 export const SubmitButton = ({ uiSchema }: SubmitButtonProps) => (
   <button
     type="submit"
-    className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
+    className="border border-blue-600 text-blue-600 text-lg px-4 py-2 rounded bg-white hover:bg-blue-50 disabled:opacity-50"
     style={{
-      backgroundColor: '#2563EB',
-      color: '#FFFFFF',
+      border: '1px solid #2563EB',
+      color: '#2563EB',
+      backgroundColor: '#FFFFFF',
       fontSize: '1.125rem',
       padding: '0.5rem 1rem',
       borderRadius: '0.25rem',
+      ':hover': { backgroundColor: '#EFF6FF' },
     }}
     disabled={uiSchema?.['ui:disabled']}
   >
