@@ -4,9 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStore } from '../store/useStore';
 import ProgressBar from '../components/ProgressBar';
-import Form from '@rjsf/core';
-import validator from '@rjsf/validator-ajv8';
-import { FieldTemplate, TextWidget, SubmitButton } from '../components/RJSFComponents';
+import RefineForm from '../components/RefineForm';
 
 const menuItems = [
   { label: 'Recordkeeper', slug: 'recordkeeper' },
@@ -26,8 +24,6 @@ export default function Refine() {
   const [viewMode, setViewMode] = useState<'form' | 'review' | 'loading'>((isCompleted) ? 'review' : 'form');
   const [progress, setProgress] = useState(0);
   const [selected, setSelected] = useState(menuItems[0].slug);
-  const [schema, setSchema] = useState(null);
-  const [uiSchema, setUiSchema] = useState(null);
 
   useEffect(() => {
     setCurrentStep('refine');
@@ -51,20 +47,6 @@ export default function Refine() {
       return () => clearInterval(interval);
     }
   }, [viewMode]);
-
-  useEffect(() => {
-    async function loadSchemaAndUiSchema() {
-      try {
-        const schemaModule = await import(`../schemas/${selected}.json`);
-        const uiSchemaModule = await import(`../schemas/${selected}-ui.json`);
-        setSchema(schemaModule.default);
-        setUiSchema(uiSchemaModule.default);
-      } catch (error) {
-        console.error('Error loading schema or uiSchema:', error);
-      }
-    }
-    loadSchemaAndUiSchema();
-  }, [selected]);
 
   const handleGetStarted = () => {
     setViewMode('loading');
@@ -145,18 +127,7 @@ export default function Refine() {
         <h1 className="text-3xl font-bold mb-4" style={{ fontSize: '1.875rem', fontWeight: '700', marginBottom: '1rem' }}>
           Refine
         </h1>
-        {schema && uiSchema ? (
-          <Form
-            schema={schema}
-            uiSchema={uiSchema}
-            validator={validator}
-            onSubmit={console.log}
-            templates={{ FieldTemplate, ButtonTemplates: { SubmitButton } }}
-            widgets={{ text: TextWidget }}
-          />
-        ) : (
-          <p>Loading form...</p>
-        )}
+        <RefineForm slug={selected} />
         <div className="flex justify-center mt-4" style={{ display: 'flex', justifyContent: 'center', marginTop: '1rem' }}>
           <button
             onClick={handleComplete}
