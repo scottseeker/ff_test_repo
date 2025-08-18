@@ -154,65 +154,63 @@ export default function Sponsors() {
             <p className="text-sm font-bold text-gray-700" style={{ fontSize: '0.875rem', fontWeight: '700', color: '#4B5563' }}>
               Selected Files:
             </p>
-            <ul className="ml-4 list-disc text-sm text-gray-600" style={{ marginLeft: '1rem', listStyleType: 'disc', fontSize: '0.875rem', color: '#4B5563' }}>
+            <div className="text-sm text-gray-600" style={{ fontSize: '0.875rem', color: '#4B5563' }}>
               {currentDocuments.map((doc, docIndex) => (
-                <li key={docIndex}>{doc.name}</li>
+                <div key={docIndex} className="flex items-center mb-1" style={{ display: 'flex', alignItems: 'center', marginBottom: '0.25rem' }}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    className="w-5 h-5 mr-2 text-gray-500"
+                    style={{ width: '1.25rem', height: '1.25rem', marginRight: '0.5rem', color: '#6B7280' }}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+                    />
+                  </svg>
+                  <span>{doc.name}</span>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         )}
       </div>
       <div className="flex justify-center mt-4" style={{ display: 'flex', justifyContent: 'center', marginTop: '1rem' }}>
         <button
           onClick={() => addOrUpdateSponsor(false)}
-          className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50 mr-2"
+          className="border border-blue-600 text-blue-600 text-lg px-4 py-2 rounded bg-white hover:bg-blue-50 disabled:opacity-50 mr-2"
           style={{
-            backgroundColor: '#2563EB',
-            color: '#FFFFFF',
+            border: '1px solid #2563EB',
+            color: '#2563EB',
+            backgroundColor: '#FFFFFF',
             fontSize: '1.125rem',
             padding: '0.5rem 1rem',
             borderRadius: '0.25rem',
             marginRight: '0.5rem',
             opacity: isNavigating ? 0.5 : 1,
+            ':hover': { backgroundColor: '#EFF6FF' },
           }}
         >
           Add Another Sponsor
         </button>
         <button
           onClick={() => addOrUpdateSponsor(true)}
-          className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50 mr-2"
+          className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
           style={{
             backgroundColor: '#2563EB',
             color: '#FFFFFF',
             fontSize: '1.125rem',
             padding: '0.5rem 1rem',
             borderRadius: '0.25rem',
-            marginRight: '0.5rem',
             opacity: isNavigating ? 0.5 : 1,
           }}
         >
-          Review Sponsors
+          Continue
         </button>
-        {(currentSponsorName || currentDocuments.length > 0 || editingIndex !== -1) && (
-          <button
-            onClick={() => {
-              setCurrentSponsorName('');
-              setCurrentDocuments([]);
-              setEditingIndex(-1);
-            }}
-            className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
-            style={{
-              backgroundColor: '#2563EB',
-              color: '#FFFFFF',
-              fontSize: '1.125rem',
-              padding: '0.5rem 1rem',
-              borderRadius: '0.25rem',
-              opacity: isNavigating ? 0.5 : 1,
-            }}
-          >
-            Cancel
-          </button>
-        )}
       </div>
     </div>
   );
@@ -231,11 +229,28 @@ export default function Sponsors() {
             <p className="text-sm font-bold text-gray-700 mb-1" style={{ fontSize: '0.875rem', fontWeight: '700', color: '#4B5563', marginBottom: '0.25rem' }}>
               Attached Documents:
             </p>
-            <ul className="ml-4 list-disc text-sm text-gray-600" style={{ marginLeft: '1rem', listStyleType: 'disc', fontSize: '0.875rem', color: '#4B5563' }}>
+            <div className="text-sm text-gray-600" style={{ fontSize: '0.875rem', color: '#4B5563' }}>
               {sponsor.documents.map((doc, docIndex) => (
-                <li key={docIndex}>{doc.name}</li>
+                <div key={docIndex} className="flex items-center mb-1" style={{ display: 'flex', alignItems: 'center', marginBottom: '0.25rem' }}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    className="w-5 h-5 mr-2 text-gray-500"
+                    style={{ width: '1.25rem', height: '1.25rem', marginRight: '0.5rem', color: '#6B7280' }}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+                    />
+                  </svg>
+                  <span>{doc.name}</span>
+                </div>
               ))}
-            </ul>
+            </div>
             <div className="flex justify-end mt-2" style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '0.5rem' }}>
               <button
                 onClick={() => handleEdit(index)}
@@ -273,15 +288,17 @@ export default function Sponsors() {
       <div className="flex justify-center mt-4" style={{ display: 'flex', justifyContent: 'center', marginTop: '1rem' }}>
         <button
           onClick={() => setViewMode('form')}
-          className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50 mr-2"
+          className="border border-blue-600 text-blue-600 text-lg px-4 py-2 rounded bg-white hover:bg-blue-50 disabled:opacity-50 mr-2"
           style={{
-            backgroundColor: '#2563EB',
-            color: '#FFFFFF',
+            border: '1px solid #2563EB',
+            color: '#2563EB',
+            backgroundColor: '#FFFFFF',
             fontSize: '1.125rem',
             padding: '0.5rem 1rem',
             borderRadius: '0.25rem',
             marginRight: '0.5rem',
             opacity: isNavigating ? 0.5 : 1,
+            ':hover': { backgroundColor: '#EFF6FF' },
           }}
         >
           Add Another Sponsor
@@ -298,7 +315,7 @@ export default function Sponsors() {
             opacity: isNavigating ? 0.5 : 1,
           }}
         >
-          Continue to FAQs
+          Complete Sponsors
         </button>
       </div>
     </div>

@@ -146,54 +146,35 @@ export default function FAQs() {
       <div className="flex justify-center mt-4" style={{ display: 'flex', justifyContent: 'center', marginTop: '1rem' }}>
         <button
           onClick={() => addOrUpdateFAQ(false)}
-          className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50 mr-2"
+          className="border border-blue-600 text-blue-600 text-lg px-4 py-2 rounded bg-white hover:bg-blue-50 disabled:opacity-50 mr-2"
           style={{
-            backgroundColor: '#2563EB',
-            color: '#FFFFFF',
+            border: '1px solid #2563EB',
+            color: '#2563EB',
+            backgroundColor: '#FFFFFF',
             fontSize: '1.125rem',
             padding: '0.5rem 1rem',
             borderRadius: '0.25rem',
             marginRight: '0.5rem',
             opacity: isNavigating ? 0.5 : 1,
+            ':hover': { backgroundColor: '#EFF6FF' },
           }}
         >
           Add Another FAQ
         </button>
         <button
           onClick={() => addOrUpdateFAQ(true)}
-          className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50 mr-2"
+          className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
           style={{
             backgroundColor: '#2563EB',
             color: '#FFFFFF',
             fontSize: '1.125rem',
             padding: '0.5rem 1rem',
             borderRadius: '0.25rem',
-            marginRight: '0.5rem',
             opacity: isNavigating ? 0.5 : 1,
           }}
         >
-          Review FAQs
+          Continue
         </button>
-        {(currentQuestion || currentAnswer || editingIndex !== -1) && (
-          <button
-            onClick={() => {
-              setCurrentQuestion('');
-              setCurrentAnswer('');
-              setEditingIndex(-1);
-            }}
-            className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
-            style={{
-              backgroundColor: '#2563EB',
-              color: '#FFFFFF',
-              fontSize: '1.125rem',
-              padding: '0.5rem 1rem',
-              borderRadius: '0.25rem',
-              opacity: isNavigating ? 0.5 : 1,
-            }}
-          >
-            Cancel
-          </button>
-        )}
       </div>
     </div>
   );
@@ -246,15 +227,17 @@ export default function FAQs() {
       <div className="flex justify-center mt-4" style={{ display: 'flex', justifyContent: 'center', marginTop: '1rem' }}>
         <button
           onClick={() => setViewMode('form')}
-          className="bg-blue-600 text-white text-lg px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50 mr-2"
+          className="border border-blue-600 text-blue-600 text-lg px-4 py-2 rounded bg-white hover:bg-blue-50 disabled:opacity-50 mr-2"
           style={{
-            backgroundColor: '#2563EB',
-            color: '#FFFFFF',
+            border: '1px solid #2563EB',
+            color: '#2563EB',
+            backgroundColor: '#FFFFFF',
             fontSize: '1.125rem',
             padding: '0.5rem 1rem',
             borderRadius: '0.25rem',
             marginRight: '0.5rem',
             opacity: isNavigating ? 0.5 : 1,
+            ':hover': { backgroundColor: '#EFF6FF' },
           }}
         >
           Add Another FAQ
@@ -271,7 +254,7 @@ export default function FAQs() {
             opacity: isNavigating ? 0.5 : 1,
           }}
         >
-          Continue to Refinement
+          Complete FAQs
         </button>
       </div>
     </div>

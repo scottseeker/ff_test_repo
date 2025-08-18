@@ -34,8 +34,11 @@ export default function ProgressBar({ steps, activeStepIndex }: ProgressBarProps
               {step.label}
             </span>
             {step.isCompleted && (
-              <span className="ml-1 text-green-500" style={{ marginLeft: '0.25rem', color: '#10B981' }}>
-                ✅
+              <span
+                className="ml-2 text-green-500"
+                style={{ marginLeft: '0.5rem', color: '#10B981', backgroundColor: 'transparent' }}
+              >
+                ✔
               </span>
             )}
           </div>
