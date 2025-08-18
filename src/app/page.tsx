@@ -12,28 +12,27 @@ export default function Overview() {
     {
       name: 'Sponsors',
       key: 'sponsors',
-      description: 'Add plan sponsor policy documents',
+      description: 'Add plan sponsor documents',
     },
     {
       name: 'FAQs',
       key: 'faqs',
-      description:
-        'Add Frequently Asked Questions. We will then use the provided data to prompt a few more Frequently Asked Question responses if the data does not already exist',
+      description: 'Add frequently asked questions',
     },
     {
       name: 'Refine',
       key: 'refine',
-      description: 'Refine the data to ensure accuracy and completeness',
+      description: 'Refine initial dataset with recommended answers',
     },
     {
       name: 'Test',
       key: 'test',
-      description: 'Simulate the employee search experience using data uploaded in previous steps.',
+      description: "Simulate your employees benefits' search",
     },
     {
       name: 'Publish',
       key: 'publish',
-      description: 'Final review and publish of data for employees',
+      description: 'Make the data available for employees',
     },
   ];
 
@@ -43,12 +42,12 @@ export default function Overview() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto">
+    <div className="max-w-3xl mx-auto">
       <h1 className="text-3xl font-bold mb-4" style={{ fontSize: '1.875rem', fontWeight: '700', marginBottom: '1rem' }}>
         Build a library of benefits information for your employees
       </h1>
       <p className="mb-6" style={{ marginBottom: '1.5rem' }}>
-        We will walk you through the uploading, testing, and publishing the necessary data so that your employees can have the benefits information they need quickly.
+        We will walk you through uploading and refining data for your benefits library. We will then allow you to preview the search environment your end users will see and publish when you are satisfied.
       </p>
       <div className="flex flex-row gap-4 mb-6" style={{ display: 'flex', flexDirection: 'row', gap: '1rem', marginBottom: '1.5rem' }}>
         {steps.map((step) => (

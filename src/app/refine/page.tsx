@@ -18,10 +18,11 @@ const menuItems = [
 
 export default function Refine() {
   const router = useRouter();
-  const { setCompletedSteps, completedSteps, setCurrentStep } = useStore();
+  const { setCompletedSteps, completedSteps, setCurrentStep, refinementData } = useStore();
 
   const isCompleted = completedSteps.includes('refine');
-  const [viewMode, setViewMode] = useState<'form' | 'review' | 'loading'>((isCompleted) ? 'review' : 'form');
+  const hasRefinementData = Object.keys(refinementData).length > 0;
+  const [viewMode, setViewMode] = useState<'form' | 'review' | 'loading'>((isCompleted || hasRefinementData) ? 'review' : 'form');
   const [progress, setProgress] = useState(0);
   const [selected, setSelected] = useState(menuItems[0].slug);
 
