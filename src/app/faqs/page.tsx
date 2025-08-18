@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStore } from '../store/useStore';
-import Papa from 'papaparse';
 import Card from '../components/Card';
 import ProgressBar from '../components/ProgressBar';
 
@@ -63,19 +62,8 @@ export default function FAQs() {
     setFaqsData(updated);
   };
 
-  const handleCSVUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      Papa.parse(e.target.files[0], {
-        header: true,
-        complete: (results) => {
-          const newFaqs = results.data
-            .filter((row: any) => row.Question && row.Answer)
-            .map((row: any) => ({ question: row.Question, answer: row.Answer }));
-          setFaqsData([...faqsData, ...newFaqs]);
-          setViewMode('review');
-        },
-      });
-    }
+  const handleBulkUpload = () => {
+    alert('[add bulk upload ui here]');
   };
 
   const handleComplete = () => {
@@ -90,6 +78,23 @@ export default function FAQs() {
       <h1 className="text-3xl font-bold mb-4" style={{ fontSize: '1.875rem', fontWeight: '700', marginBottom: '1rem' }}>
         {editingIndex !== -1 ? 'Edit FAQ' : 'Add FAQ'}
       </h1>
+      <div className="flex justify-end mb-4" style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '1rem' }}>
+        <button
+          onClick={handleBulkUpload}
+          className="bg-blue-600 text-white text-sm px-3 py-1 rounded hover:bg-blue-700 disabled:opacity-50"
+          style={{
+            backgroundColor: '#2563EB',
+            color: '#FFFFFF',
+            fontSize: '0.875rem',
+            padding: '0.25rem 0.75rem',
+            borderRadius: '0.25rem',
+            opacity: isNavigating ? 0.5 : 1,
+            ':hover': { backgroundColor: '#1D4ED8' },
+          }}
+        >
+          Bulk Upload
+        </button>
+      </div>
       <div className="mb-4" style={{ marginBottom: '1rem' }}>
         <label
           htmlFor="faqQuestion"
@@ -120,24 +125,6 @@ export default function FAQs() {
           value={currentAnswer}
           onChange={(e) => setCurrentAnswer(e.target.value)}
           placeholder="Enter answer"
-          className="border p-2 w-full rounded"
-          style={{ border: '1px solid #D1D5DB', padding: '0.5rem', width: '100%', borderRadius: '0.25rem' }}
-          disabled={isNavigating}
-        />
-      </div>
-      <div className="mb-4" style={{ marginBottom: '1rem' }}>
-        <label
-          htmlFor="faqCSV"
-          className="block text-sm font-bold text-gray-700 mb-1"
-          style={{ display: 'block', fontSize: '0.875rem', fontWeight: '700', color: '#4B5563', marginBottom: '0.25rem' }}
-        >
-          Upload FAQs (CSV)
-        </label>
-        <input
-          id="faqCSV"
-          type="file"
-          accept=".csv"
-          onChange={handleCSVUpload}
           className="border p-2 w-full rounded"
           style={{ border: '1px solid #D1D5DB', padding: '0.5rem', width: '100%', borderRadius: '0.25rem' }}
           disabled={isNavigating}

@@ -75,6 +75,10 @@ export default function Sponsors() {
     }
   };
 
+  const handleBulkUpload = () => {
+    alert('[add bulk upload ui here]');
+  };
+
   const handleComplete = () => {
     if (sponsorsData.length > 0 && sponsorsData.every((p) => p.documents.length > 0)) {
       setCompletedSteps([...completedSteps, 'sponsors']);
@@ -91,6 +95,23 @@ export default function Sponsors() {
       <h1 className="text-3xl font-bold mb-4" style={{ fontSize: '1.875rem', fontWeight: '700', marginBottom: '1rem' }}>
         {editingIndex !== -1 ? 'Edit Sponsor' : 'Add Sponsor'}
       </h1>
+      <div className="flex justify-end mb-4" style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '1rem' }}>
+        <button
+          onClick={handleBulkUpload}
+          className="bg-blue-600 text-white text-sm px-3 py-1 rounded hover:bg-blue-700 disabled:opacity-50"
+          style={{
+            backgroundColor: '#2563EB',
+            color: '#FFFFFF',
+            fontSize: '0.875rem',
+            padding: '0.25rem 0.75rem',
+            borderRadius: '0.25rem',
+            opacity: isNavigating ? 0.5 : 1,
+            ':hover': { backgroundColor: '#1D4ED8' },
+          }}
+        >
+          Bulk Upload
+        </button>
+      </div>
       <div className="mb-4" style={{ marginBottom: '1rem' }}>
         <label
           htmlFor="sponsorName"
